@@ -1112,9 +1112,9 @@ const CHURCH = { lat: 5.0870, lng: -1.3480, radius: 100 };   // set the real spo
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('icc:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('icc:' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('icc:' + k); } catch (e) {} }
 };
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const device = store.get('device') || (() => { const d = 'D' + uid(); store.set('device', d); return d; })();
@@ -1259,7 +1259,7 @@ function renderHome() {
   const evs = info.events.filter(e => e.date ? e.date >= t && e.date <= soon : true)
     .sort((a, b) => (a.date ? -1 : order.indexOf(a.day)) - (b.date ? -1 : order.indexOf(b.day)));
   const ph = photoList();
-  $('weekList').innerHTML = evs.map((e, i) => `<div class="svc" style="background-image:url('${pic(ph[(i + 1) % ph.length].file, 700)}')">
+  $('weekList').innerHTML = evs.map((e, i) => `<div class="svc" ${ph.length ? `style="background-image:url('${pic(ph[(i + 1) % ph.length].file, 700)}')"` : ''}>
     <span class="day">${e.date ? esc(prettyDate(e.date)) : 'Every ' + esc(cap(e.day))}</span>
     <b>${esc(e.name)}</b><small>${esc(ampm(e.start))} · ${esc(e.kind || 'Service')}</small></div>`).join('');
   const media = info.media || [];

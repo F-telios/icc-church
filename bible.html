@@ -1116,7 +1116,7 @@ const refKey = r => `${r.book.i}.${r.ch}.${r.v1}.${r.v2}`;
 const SRC = 'https://cdn.jsdelivr.net/gh/aruljohn/Bible-kjv@master/';
 const mem = {};
 const idb = (() => {
-  let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('ekd-bible', 1); r.onupgradeneeded = () => r.result.createObjectStore('kjv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('icc-bible', 1); r.onupgradeneeded = () => r.result.createObjectStore('kjv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
   return {
     get: k => open().then(db => new Promise(res => { const q = db.transaction('kjv').objectStore('kjv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); })).catch(() => undefined),
     set: (k, v) => open().then(db => new Promise(res => { const tx = db.transaction('kjv', 'readwrite'); tx.objectStore('kjv').put(v, k); tx.oncomplete = res; tx.onerror = res; })).catch(() => {}),
@@ -1250,7 +1250,7 @@ function state() {
 
 /* ================= PROJECTOR MODE ================= */
 const BUILD = '2026.12.25-4';
-const chan = 'BroadcastChannel' in window ? new BroadcastChannel('ekd-scripture') : null;
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('icc-scripture') : null;
 if (location.hash === '#screen') {
   document.body.classList.add('screen');
   const wrap = document.getElementById('screenWrap'); wrap.hidden = false;
@@ -1273,8 +1273,8 @@ if (location.hash === '#screen') {
 function initControl() {
   const $ = id => document.getElementById(id);
   $('control').hidden = false;
-  const prefs = (() => { try { return JSON.parse(localStorage.getItem('ekd-scr') || '{}'); } catch (e) { return {}; } })();
-  const save = () => { try { localStorage.setItem('ekd-scr', JSON.stringify({ theme: S.theme, size: S.size, maxWords: S.maxWords, lang: $('lang').value, autoShow: $('autoShow').checked, follow: $('follow').checked })); } catch (e) {} };
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem('icc-scr') || '{}'); } catch (e) { return {}; } })();
+  const save = () => { try { localStorage.setItem('icc-scr', JSON.stringify({ theme: S.theme, size: S.size, maxWords: S.maxWords, lang: $('lang').value, autoShow: $('autoShow').checked, follow: $('follow').checked })); } catch (e) {} };
   Object.assign(S, { theme: prefs.theme || 'gold', size: +prefs.size || 1, maxWords: +prefs.maxWords || 50 });
   $('theme').value = S.theme; $('size').value = String(S.size); $('maxWords').value = S.maxWords;
   if (prefs.lang) $('lang').value = prefs.lang;
@@ -1341,7 +1341,7 @@ function initControl() {
   $('maxWords').onchange = () => { S.maxWords = Math.max(15, Math.min(120, +$('maxWords').value || 50)); if (S.passage && S.kind === 'verse') { const v = S.slides[S.idx] && S.slides[S.idx][0].n; S.slides = makeSlides(S.passage); S.idx = Math.max(0, S.slides.findIndex(sl => sl.some(x => x.n === v))); drawSlides(); } save(); broadcast(); };
   ['lang', 'autoShow', 'follow'].forEach(id => $(id).addEventListener('change', () => { save(); if (id === 'lang' && mic.on) { mic.stop(); mic.start(); } }));
   $('openScreen').onclick = () => {
-    screenWin = window.open(location.pathname + '#screen', 'ekd-projector', 'popup,width=960,height=540');
+    screenWin = window.open(location.pathname + '#screen', 'icc-projector', 'popup,width=960,height=540');
     status(screenWin ? 'Projector window opened. Drag it to the projector, then double-click it (or press F) for full screen.' : 'Your browser blocked the window. Allow pop-ups for this page.', !screenWin);
     setTimeout(broadcast, 800);
   };
@@ -1365,7 +1365,7 @@ function initControl() {
   /* ---------- songs & announcements from the church app ---------- */
   const API = 'https://script.google.com/macros/s/AKfycbxigntgRVNJWAZqET5PiF-A4jRUECpRwIEhnkgSObWxz11L3wAe-csWJFUY2RYT1FlA/exec';
   const pic = (id, w) => /^https?:/.test(id) ? id : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w || 1920}`;
-  let lib = (() => { try { return JSON.parse(localStorage.getItem('ekd-lib') || 'null'); } catch (e) { return null; } })() || { setlists: [], announcements: [], at: 0 };
+  let lib = (() => { try { return JSON.parse(localStorage.getItem('icc-lib') || 'null'); } catch (e) { return null; } })() || { setlists: [], announcements: [], at: 0 };
   document.querySelectorAll('#libTabs button').forEach(b => b.onclick = () => { document.querySelectorAll('#libTabs button').forEach(x => x.classList.toggle('on', x === b)); ['sc', 'so', 'an'].forEach(k => $('lib-' + k).hidden = k !== b.dataset.lib); });
   async function loadLib() {
     $('libStatus').textContent = 'Getting songs and announcements…';
@@ -1373,7 +1373,7 @@ function initControl() {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'info' }) });
       const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
       lib = { setlists: j.data.setlists || [], announcements: j.data.announcements || [], at: Date.now() };
-      try { localStorage.setItem('ekd-lib', JSON.stringify(lib)); } catch (e) { }
+      try { localStorage.setItem('icc-lib', JSON.stringify(lib)); } catch (e) { }
       $('libStatus').textContent = 'Up to date.';
     } catch (e) { $('libStatus').textContent = lib.at ? 'Offline: showing the copy saved ' + new Date(lib.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '.' : 'Could not reach the church app. Check the internet.'; }
     drawLib();
@@ -1719,7 +1719,7 @@ function initControl() {
   const sermon = (() => {
     const CUE = /\b(?:number (?:one|two|three|four|five|six|seven|1|2|3|4|5|6|7)|first(?:ly)?|second(?:ly)?|third(?:ly)?|fourth(?:ly)?|(?:my|the) (?:first|second|third|next|last|final|main|key) point|point (?:number )?(?:one|two|three|four|five|\d)|the (?:key|main) (?:point|thing|lesson|truth)|write (?:this|it|that) down|take note|note this|remember (?:this|that)|the lesson (?:here )?is|i want you to (?:know|understand|remember)|(?:today'?s?|tonight'?s?|this morning'?s?|our) (?:topic|message|theme|title)|in conclusion|finally)\b/i;
     const STOP = new Set('the a an and or but of to in on at for with is are was were be been it this that these those i you he she we they him her them my your our his their me us so if as by from not do does did have has had will shall would should can could may might must just also very then there here what which who whom when where why how all any some no yes oh amen okay ok say said says let lets go going come god lord jesus'.split(' '));
-    const DB = 'ekd-sermon';
+    const DB = 'icc-sermon';
     let db = null, st = null, recorder = null, stream = null, timer = 0, autoTimer = 0, lastScriptureShown = 0, seq = 0, grams = new Map(), pending = null;
     const el = id => document.getElementById(id);
     const norm = t => t.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1730,7 +1730,7 @@ function initControl() {
     const jac = (a, b) => { const A = new Set(words(a)), B = new Set(words(b)); let i = 0; A.forEach(x => B.has(x) && i++); return i / Math.max(1, A.size + B.size - i); };
     function idb() { return db ? Promise.resolve(db) : new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('chunks', { keyPath: 'i' }); r.onsuccess = () => ok(db = r.result); r.onerror = () => no(r.error); }); }
     async function tx(mode, fn) { const d = await idb(); return new Promise((ok, no) => { const t = d.transaction('chunks', mode); const res = fn(t.objectStore('chunks')); t.oncomplete = () => ok(res && res.result); t.onerror = () => no(t.error); }); }
-    const saveMeta = () => { try { st && localStorage.setItem('ekd-sermon-meta', JSON.stringify(Object.assign({}, st, { segs: st.segs.slice(-400) }))); } catch (e) { } };
+    const saveMeta = () => { try { st && localStorage.setItem('icc-sermon-meta', JSON.stringify(Object.assign({}, st, { segs: st.segs.slice(-400) }))); } catch (e) { } };
     const now = () => st ? (st.elapsed + (st.runningSince ? (Date.now() - st.runningSince) / 1000 : 0)) : 0;
     function msg(t, err) { const m = el('rsMsg'); m.textContent = t || ''; m.className = 'status' + (err ? ' err' : ''); }
 
@@ -1866,7 +1866,7 @@ function initControl() {
         st.uploaded = true; saveMeta(); await tx('readwrite', s => s.clear());
         msg('✅ Saved to the church app: “' + title + '” is now under Sermons with its key points. Members can listen and read the notes.');
         el('rsPin').value = '';
-        setTimeout(() => { try { localStorage.removeItem('ekd-sermon-meta'); } catch (e) { } st = null; el('rsTitle').value = ''; draw(); }, 12000);
+        setTimeout(() => { try { localStorage.removeItem('icc-sermon-meta'); } catch (e) { } st = null; el('rsTitle').value = ''; draw(); }, 12000);
       } catch (e) {
         msg(e.server ? e.message : 'Upload stopped (internet?). The recording is still safe on this computer — tap Save again.', true);
       } finally { el('rsUp').disabled = false; }
@@ -1879,7 +1879,7 @@ function initControl() {
     let discardArm = 0;
     async function discard() {
       if (Date.now() - discardArm > 4000) { discardArm = Date.now(); el('rsDiscard').textContent = 'Tap again to delete'; setTimeout(() => el('rsDiscard').textContent = '🗑 Discard', 4000); return; }
-      await tx('readwrite', s => s.clear()); try { localStorage.removeItem('ekd-sermon-meta'); } catch (e) { } st = null; msg(''); draw();
+      await tx('readwrite', s => s.clear()); try { localStorage.removeItem('icc-sermon-meta'); } catch (e) { } st = null; msg(''); draw();
     }
     // wire up
     el('recBtn').onclick = () => recorder && recorder.state === 'recording' ? stop() : start();
@@ -1892,7 +1892,7 @@ function initControl() {
     addEventListener('beforeunload', e => { if (recorder && recorder.state === 'recording') { e.preventDefault(); e.returnValue = ''; } });
     // a recording left from before (page closed or computer restarted): keep it so it can still be saved
     try {
-      const m = JSON.parse(localStorage.getItem('ekd-sermon-meta') || 'null');
+      const m = JSON.parse(localStorage.getItem('icc-sermon-meta') || 'null');
       if (m && !m.uploaded && m.chunks) {
         st = m; st.done = true; if (st.runningSince) { st.elapsed = st.lastT || st.elapsed; st.runningSince = 0; }
         el('rsTitle').value = st.title || ''; draw();
