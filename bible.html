@@ -1363,7 +1363,7 @@ function initControl() {
   function status(msg, err) { $('micStatus').textContent = msg; $('micStatus').className = 'status' + (err ? ' err' : ''); }
 
   /* ---------- songs & announcements from the church app ---------- */
-  const API = 'https://script.google.com/macros/s/AKfycbxigntgRVNJWAZqET5PiF-A4jRUECpRwIEhnkgSObWxz11L3wAe-csWJFUY2RYT1FlA/exec';
+  const API = 'https://script.google.com/macros/s/AKfycbxRI5BzY7HWohfjGMpcR7yZdbRRkqki4b2jUtQw3cArKSckITylZM785as4AD4_8X59/exec';
   const pic = (id, w) => /^https?:/.test(id) ? id : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w || 1920}`;
   let lib = (() => { try { return JSON.parse(localStorage.getItem('icc-lib') || 'null'); } catch (e) { return null; } })() || { setlists: [], announcements: [], at: 0 };
   document.querySelectorAll('#libTabs button').forEach(b => b.onclick = () => { document.querySelectorAll('#libTabs button').forEach(x => x.classList.toggle('on', x === b)); ['sc', 'so', 'an'].forEach(k => $('lib-' + k).hidden = k !== b.dataset.lib); });
