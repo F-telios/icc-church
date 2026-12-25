@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripture Live · International Charismatic Church</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1108;--brown:#2a1a0c;--gold:#e9b949;--gold2:#f6d27a;--cream:#fff8e8;--mute:#9c8a72;--line:#e8dcc6;--bg:#f7f1e6;--ok:#2e7d4f;--red:#c0392b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+/* ============ CONTROL ============ */
+#control{display:grid;grid-template-rows:auto 1fr;height:100vh}
+header{background:var(--brown);color:var(--cream);display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.3px}
+header h1 small{display:block;font-size:11px;color:var(--gold);font-weight:600;letter-spacing:1px}
+.grow{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(#f2cd6a,#d9a637);border-color:#c8952a}
+.btn.dark{background:#3a2615;color:var(--cream);border-color:#5a3d22}
+.btn.red{background:var(--red);color:#fff;border-color:#a12d22}
+#recCard .rtime{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+#recBtn.on{background:#b3261e;color:#fff;border-color:#8c1d17}
+#recBtn.on .dot{background:#fff;animation:pulse 1s infinite}
+#recBtn .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b3261e;margin-right:6px}
+#kpList{max-height:220px;overflow:auto;margin-top:8px}
+#kpList .kp{display:flex;gap:6px;align-items:flex-start;padding:6px 4px;border-top:1px solid var(--line);font-size:13px}
+#kpList .kp b{color:#7a5a2a;min-width:18px}
+#kpList .kp .t{flex:1;outline:none;border-radius:4px}
+#kpList .kp .t:focus{background:#fff8e6}
+#kpList .kp button{border:0;background:none;cursor:pointer;font-size:14px;padding:0 2px}
+#kpList .kp.sc .t{color:#555;font-style:italic}
+#recSave{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+#recSave input,#recSave select{width:100%;margin:3px 0 6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.scr.k-points .txt{font-family:Montserrat,sans-serif;font-weight:600;line-height:1.3;text-align:left}
+.scr.k-points .txt .pt{margin:.3em 0;padding-left:1.15em;text-indent:-1.15em}
+.scr.k-points .ref{font-size:36px;letter-spacing:3px}
+.btn:disabled{opacity:.5;cursor:default}
+#micBtn{min-width:190px;font-size:14px;padding:10px 16px;display:flex;align-items:center;gap:8px;justify-content:center}
+#micBtn .dot{width:12px;height:12px;border-radius:50%;background:#888}
+#micBtn.on{background:#b3261e;color:#fff;border-color:#8c1d17}
+#micBtn.on .dot{background:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.sw{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--cream);user-select:none}
+.sw input{width:18px;height:18px;accent-color:var(--gold)}
+header select{border-radius:8px;padding:6px;border:0;font:inherit;font-size:12px}
+main{display:grid;grid-template-columns:330px 1fr 300px;gap:12px;padding:12px;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:0}
+.card h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#7a5a2a}
+.scroll{overflow:auto}
+#search{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:15px}
+#search:focus{outline:0;border-color:var(--gold)}
+.hint{font-size:11.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+#results .r,#detected .r,#history .r{padding:8px 9px;border-radius:9px;border:1px solid var(--line);margin-top:6px;cursor:pointer;font-size:13px;line-height:1.35}
+#results .r:hover,#detected .r:hover,#history .r:hover{background:#fff6df;border-color:var(--gold)}
+.r b{color:#6b4a14}
+.r .t{color:#4b3d2c;font-family:Lora,serif}
+.r.new{animation:flash 1.2s}
+@keyframes flash{0%{background:#ffe7a1}100%{background:#fff}}
+#transcript{font-size:14px;line-height:1.5;color:#3d2f20;height:140px;overflow:auto;font-family:Lora,serif}
+#transcript .i{color:#a8957c}
+#transcript mark{background:#ffe08a;padding:0 2px;border-radius:3px;font-weight:600}
+.status{font-size:12px;color:var(--mute);margin-top:6px}
+.status.err{color:var(--red);font-weight:600}
+#stage{display:flex;flex-direction:column;gap:10px}
+#preview{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(40,20,0,.25);background:#000}
+#preview .scr{position:absolute;inset:0;width:1920px;height:1080px;transform-origin:0 0}
+.livebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.livebar .pos{font-weight:800;font-size:14px;min-width:90px;text-align:center}
+.pill{font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px;background:#eee;color:#555;letter-spacing:.5px}
+.pill.live{background:#c0392b;color:#fff}
+#slides{display:grid;grid-template-columns:1fr;gap:8px}
+#slides .s{border:2px solid var(--line);border-radius:10px;padding:8px;font-size:12px;cursor:pointer;line-height:1.35;font-family:Lora,serif;color:#4b3d2c}
+#slides .s b{font-family:Montserrat;color:#6b4a14;display:block;font-size:11px;margin-bottom:3px}
+#slides .s.on{border-color:var(--gold);background:#fff6df}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.set label{font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.set select,.set input[type=number]{font:inherit;font-size:12px;padding:5px;border-radius:7px;border:1px solid var(--line);width:130px}
+.bar{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+kbd{background:#f1e9da;border:1px solid #d8c9ad;border-radius:4px;padding:0 5px;font-size:11px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;border:1px solid var(--line);background:#faf6ee;border-radius:8px;padding:6px;font-size:12px;font-weight:700}
+.tabs button.on{background:var(--brown);color:var(--gold);border-color:var(--brown)}
+#preview{flex:none}
+@media (max-width:1250px){#control{display:block;height:auto}main{grid-template-columns:1fr 1fr;align-items:start}#stage{grid-column:1/-1;order:-1;max-width:900px;width:100%;margin:0 auto}.col>.card{flex:none!important}#slides{max-height:360px;overflow:auto}}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+/* ============ SCREEN (projector) ============ */
+body.screen{background:#000;overflow:hidden;cursor:none}
+#screenWrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+#screenWrap .scr{width:1920px;height:1080px;transform-origin:center center;flex:none}
+.scr{position:relative;overflow:hidden;font-family:Montserrat,sans-serif}
+.scr .bgl{position:absolute;inset:0}
+.scr .content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 130px;transition:opacity .35s}
+.scr .ref{font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:54px;margin-bottom:34px}
+.scr .ref small{font-weight:700;font-size:.55em;letter-spacing:3px;opacity:.75;margin-left:14px}
+.scr .txt{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.38}
+.scr .txt sup{font-family:Montserrat;font-weight:800;font-size:.45em;vertical-align:.95em;margin:0 6px 0 4px;opacity:.85}
+.scr .foot{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:700;letter-spacing:4px;font-size:22px;opacity:.55;text-transform:uppercase}
+.scr .logo{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.scr .logo img{width:330px;height:330px;border-radius:50%;background:#fff;box-shadow:0 0 120px rgba(233,185,73,.45)}
+.scr .logo h2{margin:0;font-size:66px;font-weight:900;letter-spacing:4px;text-transform:uppercase}
+.scr .logo p{margin:0;font-family:Lora,serif;font-style:italic;font-size:34px;opacity:.85}
+.scr.mode-logo .logo{display:flex}.scr.mode-logo .content{opacity:0}
+.scr.mode-black .content,.scr.mode-black .bgl,.scr.mode-black .foot{opacity:0}
+.scr.mode-black{background:#000!important}
+/* themes */
+.th-gold{background:#140b04;color:var(--cream)}
+.th-gold .bgl{background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(201,140,46,.42),transparent 70%),linear-gradient(180deg,#3d250f 0%,#1d1107 55%,#0c0603 100%)}
+.th-gold .ref,.th-gold .logo h2{color:var(--gold2)}
+.th-gold .txt sup{color:var(--gold)}
+.th-dark{background:#000;color:#fff}
+.th-dark .bgl{background:linear-gradient(180deg,#151515,#000)}
+.th-dark .ref{color:#f6d27a}
+.th-light{background:#fbf6ec;color:#20150b}
+.th-light .bgl{background:radial-gradient(ellipse 80% 70% at 50% 40%,#fff,#f1e4c8)}
+.th-light .ref{color:#8a5a12}
+.th-light .txt sup{color:#b07a1e}
+.th-lower{background:#00b140;color:#fff}
+.th-lower .bgl{display:none}
+.th-lower .content{top:auto;height:auto;bottom:50px;left:70px;right:70px;padding:30px 50px 36px;background:rgba(18,10,4,.92);border-left:12px solid var(--gold);border-radius:14px;justify-content:flex-start}
+.th-lower .ref{font-size:34px;margin-bottom:12px;color:var(--gold2)}
+.th-lower .foot{display:none}
+.th-lower .txt sup{color:var(--gold)}
+.th-lower.mode-logo .logo{display:none}
+.scr .annimg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000}
+.scr .annimg .blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45)}
+.scr .annimg img{position:relative;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 0 80px rgba(0,0,0,.6)}
+.scr.k-img .annimg{display:flex}.scr.k-img .content,.scr.k-img .foot{opacity:0}
+.scr.mode-logo .annimg,.scr.mode-black .annimg{display:none}
+.scr.k-lyrics .txt{font-family:Montserrat,sans-serif;font-weight:700;line-height:1.32;text-align:center}
+.scr.k-lyrics .content{text-align:center;align-items:center}
+.scr.k-lyrics .ref{font-size:34px;letter-spacing:5px;opacity:.85}
+.scr.k-ann .txt{font-family:Montserrat,sans-serif;font-weight:600;line-height:1.35;white-space:pre-line}
+.scr.k-ann .content{text-align:center;align-items:center}
+.th-lower.k-lyrics .content,.th-lower.k-ann .content{align-items:stretch}
+.lib .grp{margin-top:10px}.lib .grp h4{margin:0 0 4px;font-size:12px;color:#7a5a2a}
+.lib .song{display:flex;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-top:5px;cursor:pointer;font-size:13px;font-weight:600}
+.lib .song:hover,.lib .song.on{background:#fff6df;border-color:var(--gold)}
+.lib .song i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brown);color:var(--gold);font-size:11px;display:grid;place-items:center;flex:none}
+.lib .song small{margin-left:auto;color:var(--mute);font-weight:500}
+.lib .ann{display:flex;gap:9px;align-items:center;padding:7px;border:1px solid var(--line);border-radius:9px;margin-top:5px;cursor:pointer;font-size:13px;font-weight:600}
+.lib .ann:hover{background:#fff6df;border-color:var(--gold)}
+.lib .ann span{width:46px;height:46px;border-radius:7px;background:#3a2615 center/cover;flex:none;display:grid;place-items:center;font-size:20px}
+.loopbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.loopbar select{font:inherit;font-size:12px;padding:5px;border-radius:7px;border:1px solid var(--line)}
+#lyricsBox{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<!-- =================== CONTROL PANEL =================== -->
+<div id="control" hidden>
+<header>
+  <img src="icon-192.png" alt="">
+  <h1>Scripture Live<small>INTERNATIONAL CHARISMATIC CHURCH</small></h1>
+  <button id="micBtn" class="btn"><span class="dot"></span><span id="micTxt">Start listening</span></button>
+  <label class="sw" title="Show a scripture on the screen as soon as it is heard"><input type="checkbox" id="autoShow" checked> Show automatically</label>
+  <label class="sw" title="Move to the next slide as the pastor reads"><input type="checkbox" id="follow" checked> Follow the reading</label>
+  <div class="grow"></div>
+  <select id="lang" title="Accent the microphone listens for">
+    <option value="en-GH">English (Ghana)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="en-NG">English (Nigeria)</option>
+  </select>
+  <button id="openScreen" class="btn gold">📺 Open projector screen</button>
+</header>
+<main>
+  <div class="col">
+    <div class="card lib">
+      <div class="tabs" id="libTabs"><button data-lib="sc" class="on">📖 Scripture</button><button data-lib="so">🎵 Songs</button><button data-lib="an">📢 Notices</button></div>
+      <div id="lib-sc">
+        <input id="search" placeholder="e.g. John 3:16 · 1 Cor 13:4-7 · Ps 23 · grace" autocomplete="off">
+        <div class="hint">Type a reference and press <kbd>Enter</kbd> to show it, or type words to search.</div>
+        <div id="results" class="scroll" style="max-height:220px"></div>
+      </div>
+      <div id="lib-so" hidden>
+        <div class="hint" style="margin:0">Songs the choir leader chose for each service (Admin → Choir &amp; worship). Click a song to put its words on the screen.</div>
+        <div id="songList" class="scroll" style="max-height:220px"></div>
+        <div class="grp"><h4>📗 Hymn book · free to use</h4>
+          <input id="hymnQ" placeholder="Search a hymn: title or words" autocomplete="off" style="width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px">
+          <div id="hymnList" class="scroll" style="max-height:220px"></div></div>
+        <details style="margin-top:8px"><summary class="hint" style="cursor:pointer;margin:0">Song not listed? Paste the words</summary>
+          <input id="lyTitle" placeholder="Song title" style="width:100%;margin-top:6px;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px">
+          <textarea id="lyricsBox" placeholder="Paste the lyrics. Leave an empty line between verses."></textarea>
+          <button class="btn gold" id="lyShow" style="margin-top:6px">Show these words</button>
+        </details>
+      </div>
+      <div id="lib-an" hidden>
+        <div class="hint" style="margin:0">Announcements posted in the church app. Play them on the screen while people arrive.</div>
+        <div class="loopbar"><button class="btn gold" id="loopBtn">▶ Play announcements</button>
+          <select id="loopSec" title="Seconds per slide"><option value="8">8 s each</option><option value="12" selected>12 s each</option><option value="20">20 s each</option></select>
+          <label class="hint" style="margin:0;display:flex;gap:4px;align-items:center"><input type="checkbox" id="loopLogo" checked> add logo</label></div>
+        <div id="annList" class="scroll" style="max-height:260px"></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span id="libStatus" class="hint" style="margin:0"></span><div class="grow"></div><button class="btn" id="libRefresh" style="padding:5px 10px;font-size:12px">↻ Refresh</button></div>
+    </div>
+    <div class="card">
+      <h3>What the pastor is saying</h3>
+      <div id="transcript"><span class="i">Tap “Start listening”. When the pastor mentions a scripture, it appears here and on the screen.</span></div>
+      <div class="bar" title="Microphone level: it should move when someone speaks"><i id="lvl" style="transition:width .08s"></i></div>
+      <div id="micStatus" class="status"></div>
+    </div>
+    <div class="card" id="recCard">
+      <h3>🎙️ Sermon recorder &amp; key points</h3>
+      <div class="row"><button class="btn" id="recBtn"><span class="dot"></span><span id="recTxt">Record sermon</span></button><span class="rtime" id="recTime"></span><div class="grow"></div><button class="btn" id="kpMark" title="K: mark what was just said as a key point" disabled>★ Key point</button></div>
+      <div class="hint" id="recInfo" style="margin:6px 0 0">Records the preaching and picks out key points as the pastor speaks (“number one…”, “write this down…”, repeated lines, scriptures). Press <kbd>K</kbd> to mark a key point yourself.</div>
+      <div class="row" style="margin-top:6px;gap:10px"><label class="hint" style="margin:0;display:flex;gap:4px;align-items:center"><input type="checkbox" id="kpAuto" checked> show new key points on screen</label><div class="grow"></div><button class="btn" id="kpShow" style="padding:5px 10px;font-size:12px" disabled>📺 Show all points</button></div>
+      <div id="kpList"></div>
+      <div id="recSave" hidden>
+        <b style="font-size:13px">Save to the church app (Sermons)</b>
+        <input id="rsTitle" placeholder="Sermon title">
+        <input id="rsSpeaker" placeholder="Preacher (e.g. Apostle …)">
+        <select id="rsCat"><option>Sermon</option><option>Devotion</option><option>Teaching</option><option>Bible study</option></select>
+        <input id="rsPin" type="password" autocomplete="off" placeholder="Your leader PIN (media)">
+        <div class="row"><button class="btn red" id="rsUp" style="flex:1">⬆ Save recording + key points</button></div>
+        <div class="bar" style="margin-top:6px"><i id="rsBar"></i></div>
+        <div class="row" style="margin-top:6px"><button class="btn" id="rsDl" style="padding:5px 10px;font-size:12px">⬇ Copy to this computer</button><div class="grow"></div><button class="btn" id="rsDiscard" style="padding:5px 10px;font-size:12px">🗑 Discard</button></div>
+        <div id="rsMsg" class="status"></div>
+      </div>
+    </div>
+    <div class="card scroll" style="flex:1">
+      <div class="tabs"><button data-tab="detected" class="on">Heard</button><button data-tab="history">Shown today</button></div>
+      <div id="detected"><p class="hint">Scriptures heard from the microphone will be listed here.</p></div>
+      <div id="history" hidden><p class="hint">Nothing shown yet.</p></div>
+    </div>
+  </div>
+  <div class="col" id="stage">
+    <div class="livebar">
+      <span class="pill" id="livePill">PREVIEW</span>
+      <strong id="liveRef" style="font-size:15px">No scripture yet</strong>
+      <div class="grow"></div>
+      <button class="btn" id="prevBtn" title="Previous slide (←)">◀ Prev</button>
+      <span class="pos" id="pos">–</span>
+      <button class="btn" id="nextBtn" title="Next slide (→ or Space)">Next ▶</button>
+    </div>
+    <div id="preview"></div>
+    <div class="row">
+      <button class="btn dark" id="logoBtn" title="L">⛪ Logo screen</button>
+      <button class="btn dark" id="blackBtn" title="B">⬛ Black screen</button>
+      <button class="btn" id="clearBtn" title="Esc">Clear</button>
+      <div class="grow"></div>
+      <span class="hint" style="margin:0">Keys: <kbd>→</kbd>/<kbd>Space</kbd> next · <kbd>←</kbd> back · <kbd>B</kbd> black · <kbd>L</kbd> logo · <kbd>/</kbd> search</span>
+    </div>
+    <div class="card set">
+      <h3>Screen settings</h3>
+      <div class="row" style="gap:18px">
+        <label>Look <select id="theme"><option value="gold">Church gold</option><option value="dark">Dark</option><option value="light">Light</option><option value="lower">Live stream (green, bottom)</option></select></label>
+        <label>Words per slide <input type="number" id="maxWords" min="15" max="120" value="50"></label>
+        <label>Text size <select id="size"><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Extra large</option><option value="0.85">Small</option></select></label>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card scroll" style="flex:1">
+      <h3>Slides</h3>
+      <div id="slides"><p class="hint">The passage is split into slides automatically.</p></div>
+    </div>
+    <div class="card">
+      <h3>Bible on this computer</h3>
+      <div id="offTxt" class="hint" style="margin:0">King James Version. Books load from the internet when needed.</div>
+      <div class="bar"><i id="offBar"></i></div>
+      <button class="btn" id="offBtn" style="margin-top:8px;width:100%">⬇ Save whole Bible for offline use (4 MB)</button>
+      <div id="qTxt" class="hint" style="margin-top:10px">Quote recognition: getting the Bible ready…</div>
+      <label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="quotes" checked> Recognise verses quoted without the reference</label>
+      <label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" id="songsRec" checked> Recognise songs from our song lists when they are sung</label>
+      <div id="olTxt" class="hint" style="margin-top:10px">Listening: checking whether this computer can listen without internet…</div>
+      <button class="btn" id="olBtn" style="margin-top:6px;width:100%" hidden>🎤 Set up offline listening</button>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- =================== PROJECTOR SCREEN =================== -->
+<div id="screenWrap" hidden></div>
+
+<template id="scrTpl">
+  <div class="scr th-gold">
+    <div class="bgl"></div>
+    <div class="content"><div class="ref"></div><div class="txt"></div></div>
+    <div class="annimg"><div class="blur"></div><img alt=""></div>
+    <div class="logo"><img src="icon-512.png" alt=""><h2>International Charismatic Church</h2><p>A Spirit-filled family transforming lives for Christ</p></div>
+    <div class="foot">International Charismatic Church</div>
+  </div>
+</template>
+
+<script>
+'use strict';
+/* ================= HYMN BOOK (words free to use: writers died long ago) ================= */
+const HYMNS = [
+{t:"Amazing Grace",a:"John Newton",l:`Amazing grace! how sweet the sound
+That saved a wretch like me!
+I once was lost, but now am found,
+Was blind, but now I see.
+
+'Twas grace that taught my heart to fear,
+And grace my fears relieved;
+How precious did that grace appear
+The hour I first believed!
+
+Through many dangers, toils and snares,
+I have already come;
+'Tis grace hath brought me safe thus far,
+And grace will lead me home.
+
+The Lord has promised good to me,
+His word my hope secures;
+He will my shield and portion be
+As long as life endures.
+
+When we've been there ten thousand years,
+Bright shining as the sun,
+We've no less days to sing God's praise
+Than when we'd first begun.`},
+{t:"Blessed Assurance",a:"Fanny Crosby",l:`Blessed assurance, Jesus is mine!
+O what a foretaste of glory divine!
+Heir of salvation, purchase of God,
+Born of His Spirit, washed in His blood.
+
+[Chorus]
+This is my story, this is my song,
+Praising my Saviour all the day long;
+This is my story, this is my song,
+Praising my Saviour all the day long.
+
+Perfect submission, perfect delight,
+Visions of rapture now burst on my sight;
+Angels descending bring from above
+Echoes of mercy, whispers of love.
+
+Perfect submission, all is at rest,
+I in my Saviour am happy and blest,
+Watching and waiting, looking above,
+Filled with His goodness, lost in His love.`},
+{t:"It Is Well with My Soul",a:"Horatio Spafford",l:`When peace like a river attendeth my way,
+When sorrows like sea billows roll;
+Whatever my lot, Thou hast taught me to say,
+It is well, it is well with my soul.
+
+[Chorus]
+It is well (it is well)
+With my soul (with my soul),
+It is well, it is well with my soul.
+
+Though Satan should buffet, though trials should come,
+Let this blest assurance control,
+That Christ has regarded my helpless estate,
+And hath shed His own blood for my soul.
+
+My sin, oh, the bliss of this glorious thought!
+My sin, not in part but the whole,
+Is nailed to the cross, and I bear it no more,
+Praise the Lord, praise the Lord, O my soul!
+
+And Lord, haste the day when my faith shall be sight,
+The clouds be rolled back as a scroll;
+The trump shall resound, and the Lord shall descend,
+Even so, it is well with my soul.`},
+{t:"What a Friend We Have in Jesus",a:"Joseph Scriven",l:`What a friend we have in Jesus,
+All our sins and griefs to bear!
+What a privilege to carry
+Everything to God in prayer!
+O what peace we often forfeit,
+O what needless pain we bear,
+All because we do not carry
+Everything to God in prayer.
+
+Have we trials and temptations?
+Is there trouble anywhere?
+We should never be discouraged;
+Take it to the Lord in prayer.
+Can we find a friend so faithful
+Who will all our sorrows share?
+Jesus knows our every weakness;
+Take it to the Lord in prayer.
+
+Are we weak and heavy laden,
+Cumbered with a load of care?
+Precious Saviour, still our refuge;
+Take it to the Lord in prayer.
+Do thy friends despise, forsake thee?
+Take it to the Lord in prayer!
+In His arms He'll take and shield thee;
+Thou wilt find a solace there.`},
+{t:"Holy, Holy, Holy",a:"Reginald Heber",l:`Holy, holy, holy! Lord God Almighty!
+Early in the morning our song shall rise to Thee;
+Holy, holy, holy! merciful and mighty!
+God in three Persons, blessed Trinity!
+
+Holy, holy, holy! All the saints adore Thee,
+Casting down their golden crowns around the glassy sea;
+Cherubim and seraphim falling down before Thee,
+Who wert, and art, and evermore shalt be.
+
+Holy, holy, holy! though the darkness hide Thee,
+Though the eye of sinful man Thy glory may not see;
+Only Thou art holy; there is none beside Thee,
+Perfect in power, in love, and purity.
+
+Holy, holy, holy! Lord God Almighty!
+All Thy works shall praise Thy name, in earth, and sky, and sea;
+Holy, holy, holy! merciful and mighty!
+God in three Persons, blessed Trinity!`},
+{t:"To God Be the Glory",a:"Fanny Crosby",l:`To God be the glory, great things He hath done;
+So loved He the world that He gave us His Son,
+Who yielded His life an atonement for sin,
+And opened the life-gate that all may go in.
+
+[Chorus]
+Praise the Lord, praise the Lord,
+Let the earth hear His voice!
+Praise the Lord, praise the Lord,
+Let the people rejoice!
+O come to the Father, through Jesus the Son,
+And give Him the glory, great things He hath done.
+
+O perfect redemption, the purchase of blood,
+To every believer the promise of God;
+The vilest offender who truly believes,
+That moment from Jesus a pardon receives.
+
+Great things He hath taught us, great things He hath done,
+And great our rejoicing through Jesus the Son;
+But purer, and higher, and greater will be
+Our wonder, our transport, when Jesus we see.`},
+{t:"Rock of Ages",a:"Augustus Toplady",l:`Rock of Ages, cleft for me,
+Let me hide myself in Thee;
+Let the water and the blood,
+From Thy wounded side which flowed,
+Be of sin the double cure;
+Save from wrath and make me pure.
+
+Not the labours of my hands
+Can fulfil Thy law's demands;
+Could my zeal no respite know,
+Could my tears forever flow,
+All for sin could not atone;
+Thou must save, and Thou alone.
+
+Nothing in my hand I bring,
+Simply to Thy cross I cling;
+Naked, come to Thee for dress;
+Helpless, look to Thee for grace;
+Foul, I to the fountain fly;
+Wash me, Saviour, or I die.
+
+While I draw this fleeting breath,
+When mine eyes shall close in death,
+When I soar to worlds unknown,
+See Thee on Thy judgment throne,
+Rock of Ages, cleft for me,
+Let me hide myself in Thee.`},
+{t:"Abide with Me",a:"Henry F. Lyte",l:`Abide with me; fast falls the eventide;
+The darkness deepens; Lord, with me abide.
+When other helpers fail and comforts flee,
+Help of the helpless, O abide with me.
+
+Swift to its close ebbs out life's little day;
+Earth's joys grow dim; its glories pass away;
+Change and decay in all around I see;
+O Thou who changest not, abide with me.
+
+I need Thy presence every passing hour;
+What but Thy grace can foil the tempter's power?
+Who, like Thyself, my guide and stay can be?
+Through cloud and sunshine, Lord, abide with me.
+
+I fear no foe, with Thee at hand to bless;
+Ills have no weight, and tears no bitterness.
+Where is death's sting? Where, grave, thy victory?
+I triumph still, if Thou abide with me.
+
+Hold Thou Thy cross before my closing eyes;
+Shine through the gloom and point me to the skies.
+Heaven's morning breaks, and earth's vain shadows flee;
+In life, in death, O Lord, abide with me.`},
+{t:"Count Your Blessings",a:"Johnson Oatman Jr.",l:`When upon life's billows you are tempest tossed,
+When you are discouraged, thinking all is lost,
+Count your many blessings, name them one by one,
+And it will surprise you what the Lord hath done.
+
+[Chorus]
+Count your blessings, name them one by one;
+Count your blessings, see what God hath done!
+Count your blessings, name them one by one,
+And it will surprise you what the Lord hath done.
+
+Are you ever burdened with a load of care?
+Does the cross seem heavy you are called to bear?
+Count your many blessings, every doubt will fly,
+And you will be singing as the days go by.
+
+When you look at others with their lands and gold,
+Think that Christ has promised you His wealth untold;
+Count your many blessings, money cannot buy
+Your reward in heaven, nor your home on high.
+
+So, amid the conflict whether great or small,
+Do not be discouraged, God is over all;
+Count your many blessings, angels will attend,
+Help and comfort give you to your journey's end.`},
+{t:"I Surrender All",a:"Judson W. Van DeVenter",l:`All to Jesus I surrender,
+All to Him I freely give;
+I will ever love and trust Him,
+In His presence daily live.
+
+[Chorus]
+I surrender all, I surrender all;
+All to Thee, my blessed Saviour,
+I surrender all.
+
+All to Jesus I surrender,
+Humbly at His feet I bow,
+Worldly pleasures all forsaken;
+Take me, Jesus, take me now.
+
+All to Jesus I surrender;
+Make me, Saviour, wholly Thine;
+Let me feel the Holy Spirit,
+Truly know that Thou art mine.
+
+All to Jesus I surrender,
+Lord, I give myself to Thee;
+Fill me with Thy love and power;
+Let Thy blessing fall on me.
+
+All to Jesus I surrender;
+Now I feel the sacred flame.
+O the joy of full salvation!
+Glory, glory, to His name!`},
+{t:"Jesus Paid It All",a:"Elvina M. Hall",l:`I hear the Saviour say,
+"Thy strength indeed is small;
+Child of weakness, watch and pray,
+Find in Me thine all in all."
+
+[Chorus]
+Jesus paid it all,
+All to Him I owe;
+Sin had left a crimson stain,
+He washed it white as snow.
+
+Lord, now indeed I find
+Thy power, and Thine alone,
+Can change the leper's spots
+And melt the heart of stone.
+
+And when before the throne
+I stand in Him complete,
+"Jesus died my soul to save,"
+My lips shall still repeat.`},
+{t:"Leaning on the Everlasting Arms",a:"Elisha A. Hoffman",l:`What a fellowship, what a joy divine,
+Leaning on the everlasting arms;
+What a blessedness, what a peace is mine,
+Leaning on the everlasting arms.
+
+[Chorus]
+Leaning, leaning,
+Safe and secure from all alarms;
+Leaning, leaning,
+Leaning on the everlasting arms.
+
+Oh, how sweet to walk in this pilgrim way,
+Leaning on the everlasting arms;
+Oh, how bright the path grows from day to day,
+Leaning on the everlasting arms.
+
+What have I to dread, what have I to fear,
+Leaning on the everlasting arms?
+I have blessed peace with my Lord so near,
+Leaning on the everlasting arms.`},
+{t:"There Is Power in the Blood",a:"Lewis E. Jones",l:`Would you be free from the burden of sin?
+There's power in the blood, power in the blood;
+Would you o'er evil a victory win?
+There's wonderful power in the blood.
+
+[Chorus]
+There is power, power, wonder-working power
+In the blood of the Lamb;
+There is power, power, wonder-working power
+In the precious blood of the Lamb.
+
+Would you be free from your passion and pride?
+There's power in the blood, power in the blood;
+Come for a cleansing to Calvary's tide;
+There's wonderful power in the blood.
+
+Would you be whiter, much whiter than snow?
+There's power in the blood, power in the blood;
+Sin stains are lost in its life-giving flow;
+There's wonderful power in the blood.
+
+Would you do service for Jesus your King?
+There's power in the blood, power in the blood;
+Would you live daily His praises to sing?
+There's wonderful power in the blood.`},
+{t:"Nothing but the Blood",a:"Robert Lowry",l:`What can wash away my sin?
+Nothing but the blood of Jesus;
+What can make me whole again?
+Nothing but the blood of Jesus.
+
+[Chorus]
+Oh! precious is the flow
+That makes me white as snow;
+No other fount I know,
+Nothing but the blood of Jesus.
+
+For my pardon, this I see,
+Nothing but the blood of Jesus;
+For my cleansing this my plea,
+Nothing but the blood of Jesus.
+
+Nothing can for sin atone,
+Nothing but the blood of Jesus;
+Naught of good that I have done,
+Nothing but the blood of Jesus.
+
+This is all my hope and peace,
+Nothing but the blood of Jesus;
+This is all my righteousness,
+Nothing but the blood of Jesus.`},
+{t:"Trust and Obey",a:"John H. Sammis",l:`When we walk with the Lord in the light of His Word,
+What a glory He sheds on our way!
+While we do His good will, He abides with us still,
+And with all who will trust and obey.
+
+[Chorus]
+Trust and obey, for there's no other way
+To be happy in Jesus, but to trust and obey.
+
+Not a shadow can rise, not a cloud in the skies,
+But His smile quickly drives it away;
+Not a doubt or a fear, not a sigh or a tear,
+Can abide while we trust and obey.
+
+Then in fellowship sweet we will sit at His feet,
+Or we'll walk by His side in the way;
+What He says we will do, where He sends we will go;
+Never fear, only trust and obey.`},
+{t:"When We All Get to Heaven",a:"Eliza E. Hewitt",l:`Sing the wondrous love of Jesus,
+Sing His mercy and His grace;
+In the mansions bright and blessed
+He'll prepare for us a place.
+
+[Chorus]
+When we all get to heaven,
+What a day of rejoicing that will be!
+When we all see Jesus,
+We'll sing and shout the victory!
+
+While we walk the pilgrim pathway,
+Clouds will overspread the sky;
+But when traveling days are over,
+Not a shadow, not a sigh.
+
+Let us then be true and faithful,
+Trusting, serving every day;
+Just one glimpse of Him in glory
+Will the toils of life repay.
+
+Onward to the prize before us!
+Soon His beauty we'll behold;
+Soon the pearly gates will open;
+We shall tread the streets of gold.`},
+{t:"Standing on the Promises",a:"R. Kelso Carter",l:`Standing on the promises of Christ my King,
+Through eternal ages let His praises ring;
+Glory in the highest, I will shout and sing,
+Standing on the promises of God.
+
+[Chorus]
+Standing, standing,
+Standing on the promises of God my Saviour;
+Standing, standing,
+I'm standing on the promises of God.
+
+Standing on the promises that cannot fail,
+When the howling storms of doubt and fear assail,
+By the living Word of God I shall prevail,
+Standing on the promises of God.
+
+Standing on the promises I now can see
+Perfect, present cleansing in the blood for me;
+Standing in the liberty where Christ makes free,
+Standing on the promises of God.`},
+{t:"All Hail the Power of Jesus' Name",a:"Edward Perronet",l:`All hail the power of Jesus' name!
+Let angels prostrate fall;
+Bring forth the royal diadem,
+And crown Him Lord of all.
+
+Ye chosen seed of Israel's race,
+Ye ransomed from the fall,
+Hail Him who saves you by His grace,
+And crown Him Lord of all.
+
+Let every kindred, every tribe,
+On this terrestrial ball,
+To Him all majesty ascribe,
+And crown Him Lord of all.
+
+O that with yonder sacred throng
+We at His feet may fall!
+We'll join the everlasting song,
+And crown Him Lord of all.`},
+{t:"O for a Thousand Tongues to Sing",a:"Charles Wesley",l:`O for a thousand tongues to sing
+My great Redeemer's praise,
+The glories of my God and King,
+The triumphs of His grace!
+
+My gracious Master and my God,
+Assist me to proclaim,
+To spread through all the earth abroad
+The honours of Thy name.
+
+Jesus! the name that charms our fears,
+That bids our sorrows cease;
+'Tis music in the sinner's ears,
+'Tis life, and health, and peace.
+
+He breaks the power of cancelled sin,
+He sets the prisoner free;
+His blood can make the foulest clean;
+His blood availed for me.`},
+{t:"When I Survey the Wondrous Cross",a:"Isaac Watts",l:`When I survey the wondrous cross
+On which the Prince of glory died,
+My richest gain I count but loss,
+And pour contempt on all my pride.
+
+Forbid it, Lord, that I should boast,
+Save in the death of Christ my God!
+All the vain things that charm me most,
+I sacrifice them to His blood.
+
+See, from His head, His hands, His feet,
+Sorrow and love flow mingled down!
+Did e'er such love and sorrow meet,
+Or thorns compose so rich a crown?
+
+Were the whole realm of nature mine,
+That were a present far too small;
+Love so amazing, so divine,
+Demands my soul, my life, my all.`},
+{t:"Pass Me Not, O Gentle Saviour",a:"Fanny Crosby",l:`Pass me not, O gentle Saviour,
+Hear my humble cry;
+While on others Thou art calling,
+Do not pass me by.
+
+[Chorus]
+Saviour, Saviour,
+Hear my humble cry;
+While on others Thou art calling,
+Do not pass me by.
+
+Let me at a throne of mercy
+Find a sweet relief;
+Kneeling there in deep contrition,
+Help my unbelief.
+
+Trusting only in Thy merit,
+Would I seek Thy face;
+Heal my wounded, broken spirit,
+Save me by Thy grace.
+
+Thou the spring of all my comfort,
+More than life to me,
+Whom have I on earth beside Thee?
+Whom in heaven but Thee?`},
+{t:"I Need Thee Every Hour",a:"Annie S. Hawks",l:`I need Thee every hour, most gracious Lord;
+No tender voice like Thine can peace afford.
+
+[Chorus]
+I need Thee, O I need Thee;
+Every hour I need Thee;
+O bless me now, my Saviour,
+I come to Thee.
+
+I need Thee every hour, stay Thou nearby;
+Temptations lose their power when Thou art nigh.
+
+I need Thee every hour, in joy or pain;
+Come quickly and abide, or life is vain.
+
+I need Thee every hour; teach me Thy will;
+And Thy rich promises in me fulfil.`},
+{t:"Showers of Blessing",a:"Daniel W. Whittle",l:`"There shall be showers of blessing":
+This is the promise of love;
+There shall be seasons refreshing,
+Sent from the Saviour above.
+
+[Chorus]
+Showers of blessing,
+Showers of blessing we need:
+Mercy drops round us are falling,
+But for the showers we plead.
+
+"There shall be showers of blessing,"
+Precious reviving again;
+Over the hills and the valleys,
+Sound of abundance of rain.
+
+"There shall be showers of blessing";
+Send them upon us, O Lord;
+Grant to us now a refreshing,
+Come, and now honour Thy word.`},
+{t:"Nearer, My God, to Thee",a:"Sarah F. Adams",l:`Nearer, my God, to Thee, nearer to Thee!
+E'en though it be a cross that raiseth me,
+Still all my song shall be,
+Nearer, my God, to Thee,
+Nearer, my God, to Thee, nearer to Thee!
+
+Though like the wanderer, the sun gone down,
+Darkness be over me, my rest a stone;
+Yet in my dreams I'd be
+Nearer, my God, to Thee,
+Nearer, my God, to Thee, nearer to Thee!
+
+There let the way appear, steps unto heaven;
+All that Thou sendest me, in mercy given;
+Angels to beckon me
+Nearer, my God, to Thee,
+Nearer, my God, to Thee, nearer to Thee!`},
+{t:"Come, Thou Fount of Every Blessing",a:"Robert Robinson",l:`Come, Thou Fount of every blessing,
+Tune my heart to sing Thy grace;
+Streams of mercy, never ceasing,
+Call for songs of loudest praise.
+Teach me some melodious sonnet,
+Sung by flaming tongues above.
+Praise the mount! I'm fixed upon it,
+Mount of Thy redeeming love.
+
+Here I raise mine Ebenezer;
+Hither by Thy help I'm come;
+And I hope, by Thy good pleasure,
+Safely to arrive at home.
+Jesus sought me when a stranger,
+Wandering from the fold of God;
+He, to rescue me from danger,
+Interposed His precious blood.
+
+O to grace how great a debtor
+Daily I'm constrained to be!
+Let Thy goodness, like a fetter,
+Bind my wandering heart to Thee.
+Prone to wander, Lord, I feel it,
+Prone to leave the God I love;
+Here's my heart, O take and seal it,
+Seal it for Thy courts above.`},
+{t:"A Mighty Fortress Is Our God",a:"Martin Luther, tr. F. H. Hedge",l:`A mighty fortress is our God,
+A bulwark never failing;
+Our helper He, amid the flood
+Of mortal ills prevailing:
+For still our ancient foe
+Doth seek to work us woe;
+His craft and power are great,
+And armed with cruel hate,
+On earth is not his equal.
+
+Did we in our own strength confide,
+Our striving would be losing;
+Were not the right Man on our side,
+The Man of God's own choosing:
+Dost ask who that may be?
+Christ Jesus, it is He;
+Lord Sabaoth His name,
+From age to age the same,
+And He must win the battle.
+
+And though this world, with devils filled,
+Should threaten to undo us,
+We will not fear, for God hath willed
+His truth to triumph through us:
+The Prince of Darkness grim,
+We tremble not for him;
+His rage we can endure,
+For lo, his doom is sure;
+One little word shall fell him.`},
+{t:"Onward, Christian Soldiers",a:"Sabine Baring-Gould",l:`Onward, Christian soldiers, marching as to war,
+With the cross of Jesus going on before.
+Christ, the royal Master, leads against the foe;
+Forward into battle see His banners go!
+
+[Chorus]
+Onward, Christian soldiers, marching as to war,
+With the cross of Jesus going on before.
+
+At the sign of triumph Satan's host doth flee;
+On then, Christian soldiers, on to victory!
+Hell's foundations quiver at the shout of praise;
+Brothers, lift your voices, loud your anthems raise.
+
+Like a mighty army moves the church of God;
+Brothers, we are treading where the saints have trod.
+We are not divided, all one body we,
+One in hope and doctrine, one in charity.`},
+{t:"Jesus Loves Me",a:"Anna B. Warner",l:`Jesus loves me! This I know,
+For the Bible tells me so;
+Little ones to Him belong;
+They are weak, but He is strong.
+
+[Chorus]
+Yes, Jesus loves me!
+Yes, Jesus loves me!
+Yes, Jesus loves me!
+The Bible tells me so.
+
+Jesus loves me! He who died
+Heaven's gate to open wide;
+He will wash away my sin,
+Let His little child come in.
+
+Jesus loves me! He will stay
+Close beside me all the way;
+Thou hast bled and died for me,
+I will henceforth live for Thee.`},
+{t:"Joy to the World",a:"Isaac Watts",l:`Joy to the world, the Lord is come!
+Let earth receive her King;
+Let every heart prepare Him room,
+And heaven and nature sing,
+And heaven and nature sing,
+And heaven, and heaven, and nature sing.
+
+Joy to the earth, the Saviour reigns!
+Let men their songs employ;
+While fields and floods, rocks, hills and plains
+Repeat the sounding joy,
+Repeat the sounding joy,
+Repeat, repeat, the sounding joy.
+
+No more let sins and sorrows grow,
+Nor thorns infest the ground;
+He comes to make His blessings flow
+Far as the curse is found,
+Far as the curse is found,
+Far as, far as, the curse is found.
+
+He rules the world with truth and grace,
+And makes the nations prove
+The glories of His righteousness,
+And wonders of His love,
+And wonders of His love,
+And wonders, wonders, of His love.`},
+{t:"O Come, All Ye Faithful",a:"tr. Frederick Oakeley",l:`O come, all ye faithful, joyful and triumphant,
+O come ye, O come ye to Bethlehem;
+Come and behold Him, born the King of angels;
+
+[Chorus]
+O come, let us adore Him,
+O come, let us adore Him,
+O come, let us adore Him,
+Christ the Lord.
+
+Sing, choirs of angels, sing in exultation;
+Sing, all ye citizens of heaven above!
+Glory to God, all glory in the highest;
+
+Yea, Lord, we greet Thee, born this happy morning;
+Jesus, to Thee be all glory given;
+Word of the Father, now in flesh appearing;`},
+{t:"Silent Night",a:"tr. John F. Young",l:`Silent night, holy night,
+All is calm, all is bright
+Round yon virgin mother and child.
+Holy infant so tender and mild,
+Sleep in heavenly peace,
+Sleep in heavenly peace.
+
+Silent night, holy night,
+Shepherds quake at the sight;
+Glories stream from heaven afar,
+Heavenly hosts sing Alleluia!
+Christ the Saviour is born,
+Christ the Saviour is born!
+
+Silent night, holy night,
+Son of God, love's pure light;
+Radiant beams from Thy holy face
+With the dawn of redeeming grace,
+Jesus, Lord, at Thy birth,
+Jesus, Lord, at Thy birth.`},
+{t:"Hark! The Herald Angels Sing",a:"Charles Wesley",l:`Hark! the herald angels sing,
+"Glory to the newborn King;
+Peace on earth, and mercy mild,
+God and sinners reconciled!"
+Joyful, all ye nations rise,
+Join the triumph of the skies;
+With th'angelic host proclaim,
+"Christ is born in Bethlehem!"
+
+[Chorus]
+Hark! the herald angels sing,
+"Glory to the newborn King!"
+
+Christ, by highest heaven adored;
+Christ, the everlasting Lord;
+Late in time behold Him come,
+Offspring of a virgin's womb.
+Veiled in flesh the Godhead see;
+Hail the incarnate Deity,
+Pleased with us in flesh to dwell,
+Jesus, our Emmanuel.
+
+Hail the heaven-born Prince of Peace!
+Hail the Sun of Righteousness!
+Light and life to all He brings,
+Risen with healing in His wings.
+Mild He lays His glory by,
+Born that man no more may die,
+Born to raise the sons of earth,
+Born to give them second birth.`}
+];
+
+/* ================= BIBLE BOOKS ================= */
+const BOOKS = [
+['Genesis',50,'gen ge gn'],['Exodus',40,'exo ex exod'],['Leviticus',27,'lev le lv'],['Numbers',36,'num nu nm nb'],['Deuteronomy',34,'deut deu dt deuteronomi'],
+['Joshua',24,'josh jos'],['Judges',21,'judg jdg jg'],['Ruth',4,'rut ru'],['1 Samuel',31,'1sam 1sa'],['2 Samuel',24,'2sam 2sa'],['1 Kings',22,'1kgs 1ki 1kin'],['2 Kings',25,'2kgs 2ki 2kin'],
+['1 Chronicles',29,'1chr 1ch 1chron'],['2 Chronicles',36,'2chr 2ch 2chron'],['Ezra',10,'ezr'],['Nehemiah',13,'neh ne'],['Esther',10,'esth est es'],['Job',42,'jb'],
+['Psalms',150,'psalm ps psa pss sam psalms'],['Proverbs',31,'prov pro prv proverb'],['Ecclesiastes',12,'eccl ecc ec qoh'],['Song of Solomon',8,'song songs sos song of songs songs of solomon canticles'],
+['Isaiah',66,'isa is'],['Jeremiah',52,'jer je jr'],['Lamentations',5,'lam la'],['Ezekiel',48,'ezek eze ezk'],['Daniel',12,'dan da dn'],['Hosea',14,'hos ho'],['Joel',3,'jl'],['Amos',9,'am'],
+['Obadiah',1,'obad ob'],['Jonah',4,'jon jnh'],['Micah',7,'mic mc'],['Nahum',3,'nah na'],['Habakkuk',3,'hab hb'],['Zephaniah',3,'zeph zep zp'],['Haggai',2,'hag hg'],['Zechariah',14,'zech zec zc'],['Malachi',4,'mal ml'],
+['Matthew',28,'matt mt mat'],['Mark',16,'mrk mk mr'],['Luke',24,'luk lk'],['John',21,'jn jhn joh'],['Acts',28,'act ac acts of the apostles'],['Romans',16,'rom ro rm roman'],
+['1 Corinthians',16,'1cor 1co'],['2 Corinthians',13,'2cor 2co'],['Galatians',6,'gal ga'],['Ephesians',6,'eph ephes'],['Philippians',4,'phil php pp philipians phillipians'],['Colossians',4,'col'],
+['1 Thessalonians',5,'1thess 1th 1thes'],['2 Thessalonians',3,'2thess 2th 2thes'],['1 Timothy',6,'1tim 1ti'],['2 Timothy',4,'2tim 2ti'],['Titus',3,'tit'],['Philemon',1,'philem phm'],['Hebrews',13,'heb hebrew'],
+['James',5,'jas jm'],['1 Peter',5,'1pet 1pe 1pt'],['2 Peter',3,'2pet 2pe 2pt'],['1 John',5,'1jn 1jhn'],['2 John',1,'2jn 2jhn'],['3 John',1,'3jn 3jhn'],['Jude',1,'jud'],['Revelation',22,'rev re revelations rv']
+].map(([name, chapters, ab], i) => ({ name, chapters, ab: ab.split(' '), i, file: name.replace(/ /g, '') }));
+const ORD = { 1: ['1', '1st', 'first', 'one', 'i'], 2: ['2', '2nd', 'second', 'two', 'ii'], 3: ['3', '3rd', 'third', 'three', 'iii'] };
+
+// spoken aliases: full names (+ numbered forms). typed aliases: abbreviations too.
+const SPOKEN = [], TYPED = [];
+BOOKS.forEach(b => {
+  const m = b.name.match(/^(\d) (.+)$/);
+  const bases = [b.name.toLowerCase()];
+  if (b.name === 'Psalms') bases.push('psalm', 'psalms', 'the psalms', 'the psalm');
+  if (b.name === 'Song of Solomon') bases.push('song of songs', 'songs of solomon', 'song of solomon');
+  if (b.name === 'Revelation') bases.push('revelations', 'the book of revelation');
+  if (b.name === 'Acts') bases.push('acts of the apostles', 'the book of acts');
+  if (b.name === 'Philippians') bases.push('philipians', 'phillipians');
+  if (b.name === 'Ecclesiastes') bases.push('ecclesiastics');
+  bases.forEach(base => {
+    if (m) ORD[m[1]].forEach(o => { if (o !== 'i' && o !== 'ii' && o !== 'iii') SPOKEN.push([o + ' ' + m[2].toLowerCase(), b]); TYPED.push([o + ' ' + m[2].toLowerCase(), b], [o + m[2].toLowerCase(), b]); });
+    else { SPOKEN.push([base, b]); TYPED.push([base, b]); }
+  });
+  b.ab.forEach(a => {
+    const n = a.match(/^(\d)(.+)$/);
+    if (n) ORD[n[1]].forEach(o => TYPED.push([o + ' ' + n[2], b], [o + n[2], b]));
+    else TYPED.push([a, b]);
+  });
+});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const aliasRe = list => new RegExp('(?:^|[^a-z0-9])(' + list.map(x => x[0]).sort((a, b) => b.length - a.length).map(reEsc).join('|').replace(/ /g, '\\s+') + ')(?![a-z])', 'gi');
+const SPOKEN_RE = aliasRe(SPOKEN), TYPED_RE = aliasRe(TYPED);
+const findBook = (txt, list) => { const t = txt.toLowerCase().replace(/\s+/g, ' ').trim(); const hit = list.find(x => x[0] === t); return hit && hit[1]; };
+
+/* ================= NUMBER WORDS → DIGITS ================= */
+const UNITS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENS = { twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+function wordsToDigits(text) {
+  const toks = text.toLowerCase().replace(/[–—]/g, '-').replace(/(\d)\s*-\s*(\d)/g, '$1 to $2').replace(/[,;!?"“”()]/g, ' ').replace(/(\d)\.(\s|$)/g, '$1 ').replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+  const isNum = t => t in UNITS || t in TENS;
+  const out = []; let i = 0;
+  while (i < toks.length) {
+    const t = toks[i];
+    if (!isNum(t)) { out.push(t); i++; continue; }
+    // "one john", "two kings" … are book names, not numbers
+    if ((t === 'one' || t === 'two' || t === 'three') && /^(samuel|kings|chronicles|corinthians|thessalonians|timothy|peter|john)$/.test(toks[i + 1] || '')) { out.push(t); i++; continue; }
+    let v = 0;
+    for (;;) {
+      const w = toks[i];
+      if (w === 'hundred' && v > 0 && v < 10) { v *= 100; i++; if (toks[i] === 'and' && isNum(toks[i + 1] || '')) i++; continue; }
+      if (w in TENS && v % 100 === 0) { v += TENS[w]; i++; if ((toks[i] in UNITS) && UNITS[toks[i]] > 0 && UNITS[toks[i]] < 10) { v += UNITS[toks[i]]; i++; } break; }
+      if (w in UNITS && v % 100 === 0) { v += UNITS[w]; i++; if (toks[i] === 'hundred' && v < 10) continue; break; }
+      break;
+    }
+    out.push(String(v));
+  }
+  return out.join(' ');
+}
+
+/* ================= REFERENCE PARSER ================= */
+// After a book name: chapter, optional verse, optional end verse
+const TAIL = /^\s*(?:chapter|chap\.?|ch\.?)?\s*(\d{1,3})(?:\s*(?::|\.|verses?|vs?\.?|and\s+verses?)\s*(\d{1,3})|\s+(\d{1,3}))?(?:\s*(?:to|through|thru|till|until|and|-)\s*(?:verses?\s*)?(\d{1,3}))?/i;
+function parseRefs(text, spoken) {
+  const norm = wordsToDigits(text);
+  const re = new RegExp((spoken ? SPOKEN_RE : TYPED_RE).source, 'gi');
+  const found = []; let m;
+  while ((m = re.exec(norm))) {
+    const book = findBook(m[1], spoken ? SPOKEN : TYPED); if (!book) continue;
+    const rest = norm.slice(m.index + m[0].length);
+    let t = rest.match(TAIL);
+    if (!t && book.chapters === 1) { const vm = rest.match(/^\s*(?:verses?|vs?\.?)\s*(\d{1,3})(?:\s*(?:to|through|thru|and|-)\s*(\d{1,3}))?/i); if (vm) t = [vm[0], '1', vm[1], undefined, vm[2]]; }
+    if (!t) continue;
+    let ch = +t[1], v1 = t[2] || t[3] ? +(t[2] || t[3]) : 0, v2 = t[4] ? +t[4] : 0;
+    // "John 316" heard as one number → 3:16
+    if (ch > book.chapters && String(ch).length >= 3 && !v1) { const s = String(ch); for (let k = 1; k < s.length; k++) { const a = +s.slice(0, k), b = +s.slice(k); if (a >= 1 && a <= book.chapters && b >= 1) { ch = a; v1 = b; break; } } }
+    if (book.chapters === 1 && !v1 && ch > 1) { v1 = ch; ch = 1; if (t[4]) v2 = +t[4]; } // Jude 3
+    if (ch < 1 || ch > book.chapters) continue;
+    if (!v1 && t[4] && !spoken) { /* "Ps 23-24" chapter range: just take first chapter */ }
+    if (v2 && v1 && v2 < v1) v2 = 0;
+    if (v2 && v2 - v1 > 40) v2 = v1 + 40;
+    found.push({ book, ch, v1, v2: v2 || 0, at: m.index, len: m[0].length + t[0].length, text: m[0].trim() + t[0] });
+  }
+  return found;
+}
+// "verse 17" / "verses 4 to 7" with no book → same chapter as what is on screen
+function parseVerseOnly(text) {
+  const norm = wordsToDigits(text);
+  const m = norm.match(/(?:^|\s)(?:look at |read |in |at |from )?verses?\s+(\d{1,3})(?:\s*(?:to|through|and|-)\s*(\d{1,3}))?(?!\s*(?:of|in)\s)/i);
+  return m ? { v1: +m[1], v2: m[2] ? +m[2] : 0, text: m[0].trim() } : null;
+}
+const bname = b => b.name === 'Psalms' ? 'Psalm' : b.name;
+const refLabel = r => `${bname(r.book)} ${r.ch}${r.v1 ? ':' + r.v1 + (r.v2 && r.v2 !== r.v1 ? '–' + r.v2 : '') : ''}`;
+const refKey = r => `${r.book.i}.${r.ch}.${r.v1}.${r.v2}`;
+
+/* ================= BIBLE TEXT (KJV) ================= */
+const SRC = 'https://cdn.jsdelivr.net/gh/aruljohn/Bible-kjv@master/';
+const mem = {};
+const idb = (() => {
+  let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('ekd-bible', 1); r.onupgradeneeded = () => r.result.createObjectStore('kjv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  return {
+    get: k => open().then(db => new Promise(res => { const q = db.transaction('kjv').objectStore('kjv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); })).catch(() => undefined),
+    set: (k, v) => open().then(db => new Promise(res => { const tx = db.transaction('kjv', 'readwrite'); tx.objectStore('kjv').put(v, k); tx.oncomplete = res; tx.onerror = res; })).catch(() => {}),
+    keys: () => open().then(db => new Promise(res => { const q = db.transaction('kjv').objectStore('kjv').getAllKeys(); q.onsuccess = () => res(q.result); q.onerror = () => res([]); })).catch(() => [])
+  };
+})();
+async function loadBook(b) {
+  if (mem[b.i]) return mem[b.i];
+  let data = await idb.get(b.file);
+  if (!data) {
+    const r = await fetch(SRC + b.file + '.json'); if (!r.ok) throw new Error('Could not load ' + b.name + '. Check the internet connection.');
+    const j = await r.json(); data = j.chapters.map(c => c.verses.map(v => v.text));
+    await idb.set(b.file, data); if (window.__offState) window.__offState();
+  }
+  return (mem[b.i] = data);
+}
+async function getPassage(r) {
+  const data = await loadBook(r.book), chap = data[r.ch - 1];
+  if (!chap) throw new Error(`${r.book.name} has no chapter ${r.ch}.`);
+  let a = r.v1 || 1, z = r.v2 || (r.v1 ? r.v1 : chap.length);
+  if (a > chap.length) throw new Error(`${r.book.name} ${r.ch} has only ${chap.length} verses.`);
+  z = Math.min(z, chap.length);
+  const verses = []; for (let v = a; v <= z; v++) verses.push({ n: v, t: chap[v - 1] });
+  return { ref: r, verses, chapLen: chap.length };
+}
+
+/* ================= QUOTE DETECTION (verse spoken without its reference) ================= */
+const QSTOP = new Set('the and of a an to in that he she it they them their theirs is are was were be been being shall will would should may might can could do does did doth done have has hath had having not no nor for with his her hers him i me my mine you your yours thee thou thy thine ye we us our ours this these those there here which who whom whose what all so as but on at by from unto upon out up said say saith says let also even now then when if or into over under about after before again any every come came go went one two because how why where while than more most very just only own same such too yea lo behold oh o'.split(' '));
+function stem(w) {
+  w = w.toLowerCase().replace(/[^a-z]/g, '');
+  if (w.length < 3 || QSTOP.has(w)) return '';
+  for (const suf of ['eth', 'est', 'ing', 'ed', 'es', 's']) { if (w.length - suf.length >= 3 && w.endsWith(suf)) { w = w.slice(0, -suf.length); break; } }
+  if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1);
+  return w;
+}
+const qtoks = t => String(t).split(/[^A-Za-z']+/).map(stem).filter(Boolean);
+const QI = { ready: false, building: false, vocab: new Map(), df: [], post: [], verses: [], seqs: [] };
+async function buildQuoteIndex(onProgress) {
+  if (QI.ready || QI.building) return QI.ready; QI.building = true;
+  try {
+    for (const b of BOOKS) {
+      const data = await loadBook(b);
+      data.forEach((ch, ci) => ch.forEach((t, vi) => {
+        const id = QI.verses.length; QI.verses.push([b.i, ci + 1, vi + 1]);
+        const seq = qtoks(t).map(w => { let k = QI.vocab.get(w); if (k === undefined) { k = QI.vocab.size; QI.vocab.set(w, k); QI.df.push(0); QI.post.push([]); } return k; });
+        QI.seqs.push(seq);
+        new Set(seq).forEach(k => { QI.df[k]++; QI.post[k].push(id); });
+      }));
+      if (onProgress) onProgress(b.i + 1);
+    }
+    const N = QI.verses.length; QI.idf = QI.df.map(d => Math.log(N / d)); QI.ready = true;
+  } catch (e) { QI.verses = []; QI.seqs = []; QI.vocab = new Map(); QI.df = []; QI.post = []; }
+  QI.building = false; return QI.ready;
+}
+// weighted longest common subsequence of word ids (order matters, gaps allowed)
+function wlcs(a, b, idf) {
+  const m = a.length, n = b.length, prev = new Float64Array(n + 1), cur = new Float64Array(n + 1);
+  for (let i = 1; i <= m; i++) { for (let j = 1; j <= n; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + idf[a[i - 1]] : Math.max(prev[j], cur[j - 1]); prev.set(cur); }
+  return prev[n];
+}
+function quoteMatch(text, opts) {
+  if (!QI.ready) return null;
+  const toks = qtoks(text).map(w => QI.vocab.get(w)).filter(k => k !== undefined);
+  if (toks.length < 3) return null;
+  const score = new Map();
+  new Set(toks).forEach(k => { const w = QI.idf[k]; if (QI.df[k] > 4000) return; QI.post[k].forEach(id => score.set(id, (score.get(id) || 0) + w)); });
+  const top = [...score.entries()].sort((x, y) => y[1] - x[1]).slice(0, 40);
+  const ranked = top.map(([id]) => ({ id, s: wlcs(toks, QI.seqs[id], QI.idf), n: 0 })).sort((x, y) => y.s - x.s);
+  if (!ranked.length) return null;
+  const best = ranked[0], second = ranked[1] ? ranked[1].s : 0;
+  const vs = new Set(QI.seqs[best.id]), matched = new Set(toks.filter(k => vs.has(k))).size;
+  const total = QI.seqs[best.id].reduce((x, k) => x + QI.idf[k], 0), cov = total ? best.s / total : 0, ratio = second ? best.s / second : 9;
+  // accept only clear matches (tuned on the full KJV so everyday sermon sentences are not mistaken for verses)
+  const ok = (best.s >= 15 && matched >= 4 && ratio >= 1.2)       // a good part of a verse
+    || (best.s >= 13 && cov >= 0.7 && matched >= 3 && ratio >= 1.25) // a short verse quoted in full
+    || (best.s >= 16 && matched >= 3 && ratio >= 1.5)                // rare words in order
+    || (best.s >= 25 && matched >= 5);                               // long quote (same words in two gospels)
+  if (!ok) return null;
+  const [bi, c, v] = QI.verses[best.id];
+  return { book: BOOKS[bi], ch: c, v1: v, v2: 0, score: best.s, second };
+}
+
+/* ================= SLIDES ================= */
+const S = { kind: 'verse', passage: null, song: null, slides: [], idx: 0, mode: 'text', theme: 'gold', size: 1, maxWords: 50 };
+const wc = s => s.split(/\s+/).length;
+function makeSlides(p) {
+  const out = []; let cur = [];
+  p.verses.forEach(v => {
+    const w = cur.reduce((n, x) => n + wc(x.t), 0);
+    if (cur.length && w + wc(v.t) > S.maxWords) { out.push(cur); cur = []; }
+    cur.push(v);
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+const slideRef = (p, sl) => { const a = sl[0].n, z = sl[sl.length - 1].n; return `${bname(p.ref.book)} ${p.ref.ch}:${a}${z !== a ? '–' + z : ''}`; };
+
+/* ================= SCREEN RENDERING (shared) ================= */
+const slideLabel = sl => !sl ? '' : sl.kind === 'lyrics' ? sl.title + (sl.part ? ' (' + sl.part + ')' : '') : sl.kind === 'ann' || sl.kind === 'img' || sl.kind === 'points' ? sl.title : sl.kind === 'logo' ? 'Church logo' : sl.ref;
+function newScreen() { return document.getElementById('scrTpl').content.firstElementChild.cloneNode(true); }
+function paint(el, st) {
+  el.className = 'scr th-' + st.theme + (st.mode === 'logo' ? ' mode-logo' : st.mode === 'black' ? ' mode-black' : '');
+  const ref = el.querySelector('.ref'), txt = el.querySelector('.txt'), content = el.querySelector('.content');
+  if (!st.slide) { ref.innerHTML = ''; txt.innerHTML = ''; if (st.mode === 'text') el.classList.add('mode-logo'); return; }
+  const sl = st.slide, kind = sl.kind || 'verse';
+  if (kind === 'logo') { el.classList.add('mode-logo'); return; }
+  if (kind === 'img') {
+    el.classList.add('k-img'); const im = el.querySelector('.annimg img');
+    if (im.dataset.src !== sl.img) { im.dataset.src = sl.img; im.src = sl.img; el.querySelector('.annimg .blur').style.backgroundImage = `url("${sl.img}")`; }
+    return;
+  }
+  el.classList.add('k-' + kind);
+  if (kind === 'lyrics') { ref.innerHTML = esc(sl.title) + (sl.part ? `<small>${esc(sl.part)}</small>` : ''); txt.innerHTML = sl.lines.map(esc).join('<br>'); }
+  else if (kind === 'ann') { ref.innerHTML = esc(sl.title); txt.textContent = sl.text || ''; }
+  else if (kind === 'points') { ref.innerHTML = esc(sl.title) + (sl.part ? `<small>${esc(sl.part)}</small>` : ''); txt.innerHTML = sl.lines.map(l => `<div class="pt">${esc(l)}</div>`).join(''); }
+  else { if (!sl.verses) { el.classList.add('mode-logo'); return; } ref.innerHTML = esc(sl.ref || '') + '<small>KJV</small>'; txt.innerHTML = sl.verses.map(v => `<sup>${v.n}</sup>${esc(v.t)}`).join(' '); }
+  // fit text: largest size that fits
+  const lower = st.theme === 'lower';
+  const maxH = lower ? 330 : 1080 - 160 - ref.offsetHeight - 34 - 60, maxW = lower ? 1640 : 1660;
+  let lo = lower ? 24 : 34, hi = (lower ? 58 : 92) * st.size, best = lo;
+  txt.style.maxWidth = maxW + 'px';
+  for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; txt.style.fontSize = mid + 'px'; if (txt.scrollHeight <= maxH && txt.scrollWidth <= maxW + 2) { best = mid; lo = mid; } else hi = mid; }
+  txt.style.fontSize = Math.floor(best) + 'px';
+  content.style.textAlign = kind === 'points' ? 'left' : kind !== 'verse' ? (lower ? 'left' : 'center') : sl.verses.length === 1 && wc(sl.verses[0].t) < 30 && !lower ? 'center' : 'left';
+}
+function state() {
+  const sl = S.slides[S.idx];
+  const slide = !sl ? null : S.kind === 'verse' ? (S.passage ? { kind: 'verse', ref: slideRef(S.passage, sl), verses: sl } : null) : sl;
+  return { theme: S.theme, size: S.size, mode: S.mode, slide };
+}
+
+/* ================= PROJECTOR MODE ================= */
+const BUILD = '2026.12.25-4';
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('ekd-scripture') : null;
+if (location.hash === '#screen') {
+  document.body.classList.add('screen');
+  const wrap = document.getElementById('screenWrap'); wrap.hidden = false;
+  const el = newScreen(); wrap.appendChild(el);
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); el.style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  let last = null;
+  const show = st => { last = st; document.fonts.ready.then(() => paint(el, st)); };
+  show({ theme: 'gold', size: 1, mode: 'logo', slide: null });
+  if (chan) { chan.onmessage = e => { if (e.data.type === 'state') { if (e.data.v && e.data.v !== BUILD) { location.reload(); return; } show(e.data.st); } }; chan.postMessage({ type: 'hello' }); }
+  const fs = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); };
+  addEventListener('dblclick', fs);
+  addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') fs(); else if (chan) chan.postMessage({ type: 'key', key: e.key }); });
+  document.title = 'Projector · Scripture Live';
+} else {
+  initControl();
+}
+
+/* ================= CONTROL PANEL ================= */
+function initControl() {
+  const $ = id => document.getElementById(id);
+  $('control').hidden = false;
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem('ekd-scr') || '{}'); } catch (e) { return {}; } })();
+  const save = () => { try { localStorage.setItem('ekd-scr', JSON.stringify({ theme: S.theme, size: S.size, maxWords: S.maxWords, lang: $('lang').value, autoShow: $('autoShow').checked, follow: $('follow').checked })); } catch (e) {} };
+  Object.assign(S, { theme: prefs.theme || 'gold', size: +prefs.size || 1, maxWords: +prefs.maxWords || 50 });
+  $('theme').value = S.theme; $('size').value = String(S.size); $('maxWords').value = S.maxWords;
+  if (prefs.lang) $('lang').value = prefs.lang;
+  if (prefs.autoShow === false) $('autoShow').checked = false;
+  if (prefs.follow === false) $('follow').checked = false;
+
+  // preview
+  const pv = newScreen(); $('preview').appendChild(pv);
+  const fitPv = () => { pv.style.transform = `scale(${$('preview').clientWidth / 1920})`; };
+  new ResizeObserver(fitPv).observe($('preview')); fitPv();
+  let screenWin = null;
+  function broadcast() {
+    const st = state();
+    document.fonts.ready.then(() => paint(pv, st));
+    if (chan) chan.postMessage({ type: 'state', st, v: BUILD });
+    $('pos').textContent = S.slides.length ? `${S.idx + 1} / ${S.slides.length}` : '–';
+    $('liveRef').textContent = st.slide ? slideLabel(st.slide) + (loop.on ? '  · announcements playing' : '') : (S.mode === 'logo' ? 'Logo screen' : 'No scripture yet');
+    $('livePill').textContent = S.mode === 'black' ? 'BLACK' : S.mode === 'logo' ? 'LOGO' : st.slide ? 'ON SCREEN' : 'READY';
+    $('livePill').className = 'pill' + (st.slide && S.mode === 'text' ? ' live' : '');
+    const nxt = nextSongOf();
+    $('prevBtn').disabled = S.idx <= 0; $('nextBtn').disabled = S.idx >= S.slides.length - 1 && !nxt && !loop.on;
+    $('nextBtn').textContent = S.idx >= S.slides.length - 1 && nxt ? 'Next song ▶' : 'Next ▶';
+    document.querySelectorAll('#songList .song, #hymnList .song').forEach(d => d.classList.toggle('on', S.kind === 'lyrics' && S.song && d.dataset.k === S.song.key));
+    document.querySelectorAll('#slides .s').forEach((d, i) => d.classList.toggle('on', i === S.idx));
+    const on = document.querySelector('#slides .s.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  if (chan) chan.onmessage = e => {
+    if (e.data.type === 'hello') broadcast();
+    if (e.data.type === 'key') keys({ key: e.data.key, preventDefault() {} , target: document.body });
+  };
+  const history = [];
+  async function showRef(r, why) {
+    try {
+      const p = await getPassage(r);
+      loop.stop(); S.kind = 'verse'; S.song = null;
+      S.passage = p; S.slides = makeSlides(p); S.idx = 0; S.mode = 'text';
+      drawSlides(); broadcast(); follow.reset();
+      const label = refLabel({ ...r, v1: r.v1 || 0 });
+      sermon.scripture(label);
+      if (!history.length || history[0].label !== label) { history.unshift({ label, r }); drawHistory(); }
+      return p;
+    } catch (e) { status(e.message, true); }
+  }
+  function drawSlides() {
+    if (S.kind !== 'verse') {
+      $('slides').innerHTML = S.slides.map((sl, i) => `<div class="s" data-i="${i}"><b>${i + 1}. ${esc(slideLabel(sl))}</b>${sl.kind === 'lyrics' ? esc(sl.lines.join(' / ').slice(0, 150)) : sl.kind === 'img' ? '🖼️ Flyer' : sl.kind === 'logo' ? '⛪' : esc((sl.text || '').slice(0, 120))}</div>`).join('');
+      return;
+    }
+    $('slides').innerHTML = S.slides.map((sl, i) => `<div class="s" data-i="${i}"><b>${i + 1}. ${esc(slideRef(S.passage, sl))}</b>${esc(sl.map(v => v.n + ' ' + v.t).join(' ').slice(0, 150))}${sl.map(v => v.t).join(' ').length > 150 ? '…' : ''}</div>`).join('');
+  }
+  $('slides').onclick = e => { const d = e.target.closest('.s'); if (d) go(+d.dataset.i); };
+  function go(i, fromLoop) { if (!S.slides.length) return; if (!fromLoop) loop.pause(); S.idx = Math.max(0, Math.min(S.slides.length - 1, i)); S.mode = 'text'; broadcast(); }
+  function next() {
+    if (S.idx < S.slides.length - 1) return go(S.idx + 1);
+    const n = nextSongOf(); if (n) return showSong(n.song, n.set);
+    if (S.kind === 'ann') go(0);
+  }
+  $('prevBtn').onclick = () => go(S.idx - 1); $('nextBtn').onclick = next;
+  $('logoBtn').onclick = () => { S.mode = S.mode === 'logo' ? 'text' : 'logo'; broadcast(); };
+  $('blackBtn').onclick = () => { S.mode = S.mode === 'black' ? 'text' : 'black'; broadcast(); };
+  $('clearBtn').onclick = () => { loop.stop(); S.kind = 'verse'; S.song = null; S.passage = null; S.slides = []; S.idx = 0; S.mode = 'logo'; $('slides').innerHTML = ''; broadcast(); };
+  $('theme').onchange = () => { S.theme = $('theme').value; save(); broadcast(); };
+  $('size').onchange = () => { S.size = +$('size').value; save(); broadcast(); };
+  $('maxWords').onchange = () => { S.maxWords = Math.max(15, Math.min(120, +$('maxWords').value || 50)); if (S.passage && S.kind === 'verse') { const v = S.slides[S.idx] && S.slides[S.idx][0].n; S.slides = makeSlides(S.passage); S.idx = Math.max(0, S.slides.findIndex(sl => sl.some(x => x.n === v))); drawSlides(); } save(); broadcast(); };
+  ['lang', 'autoShow', 'follow'].forEach(id => $(id).addEventListener('change', () => { save(); if (id === 'lang' && mic.on) { mic.stop(); mic.start(); } }));
+  $('openScreen').onclick = () => {
+    screenWin = window.open(location.pathname + '#screen', 'ekd-projector', 'popup,width=960,height=540');
+    status(screenWin ? 'Projector window opened. Drag it to the projector, then double-click it (or press F) for full screen.' : 'Your browser blocked the window. Allow pop-ups for this page.', !screenWin);
+    setTimeout(broadcast, 800);
+  };
+  function keys(e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) { if (e.key === 'Escape') e.target.blur(); return; }
+    const k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(S.idx - 1); }
+    else if (k === 'b' || k === 'B' || k === '.') $('blackBtn').click();
+    else if (k === 'l' || k === 'L') $('logoBtn').click();
+    else if (k === 'Escape') $('clearBtn').click();
+    else if ((k === 'k' || k === 'K') && sermon.rec) sermon.mark();
+    else if (k === '/') { e.preventDefault(); document.querySelector('#libTabs [data-lib=sc]').click(); $('search').focus(); }
+  }
+  addEventListener('keydown', keys);
+  document.querySelectorAll('.tabs:not(#libTabs) button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs:not(#libTabs) button').forEach(x => x.classList.toggle('on', x === b)); $('detected').hidden = b.dataset.tab !== 'detected'; $('history').hidden = b.dataset.tab !== 'history'; });
+  function drawHistory() { $('history').innerHTML = history.map((h, i) => `<div class="r" data-h="${i}"><b>${esc(h.label)}</b></div>`).join(''); }
+  $('history').onclick = e => { const d = e.target.closest('[data-h]'); if (!d) return; const h = history[+d.dataset.h]; if (h.song) showSong(h.song, h.set); else showRef(h.r); };
+  function status(msg, err) { $('micStatus').textContent = msg; $('micStatus').className = 'status' + (err ? ' err' : ''); }
+
+  /* ---------- songs & announcements from the church app ---------- */
+  const API = 'https://script.google.com/macros/s/AKfycbxigntgRVNJWAZqET5PiF-A4jRUECpRwIEhnkgSObWxz11L3wAe-csWJFUY2RYT1FlA/exec';
+  const pic = (id, w) => /^https?:/.test(id) ? id : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w || 1920}`;
+  let lib = (() => { try { return JSON.parse(localStorage.getItem('ekd-lib') || 'null'); } catch (e) { return null; } })() || { setlists: [], announcements: [], at: 0 };
+  document.querySelectorAll('#libTabs button').forEach(b => b.onclick = () => { document.querySelectorAll('#libTabs button').forEach(x => x.classList.toggle('on', x === b)); ['sc', 'so', 'an'].forEach(k => $('lib-' + k).hidden = k !== b.dataset.lib); });
+  async function loadLib() {
+    $('libStatus').textContent = 'Getting songs and announcements…';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'info' }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
+      lib = { setlists: j.data.setlists || [], announcements: j.data.announcements || [], at: Date.now() };
+      try { localStorage.setItem('ekd-lib', JSON.stringify(lib)); } catch (e) { }
+      $('libStatus').textContent = 'Up to date.';
+    } catch (e) { $('libStatus').textContent = lib.at ? 'Offline: showing the copy saved ' + new Date(lib.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '.' : 'Could not reach the church app. Check the internet.'; }
+    drawLib();
+  }
+  $('libRefresh').onclick = loadLib;
+  const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+  function drawLib() {
+    const sets = lib.setlists || [];
+    $('songList').innerHTML = sets.length ? sets.map((st, si) => `<div class="grp"><h4>${esc(fmtDay(st.date))} · ${esc(st.service || '')}</h4>${st.notes ? `<div class="hint" style="margin:0 0 4px">${esc(st.notes)}</div>` : ''}
+      ${(st.songs || []).map((sg, i) => `<div class="song" data-s="${si}" data-i="${i}" data-k="${si}.${i}"><i>${i + 1}</i>${esc(sg.title)}<small>${sg.lyrics ? (sg.key ? 'Key ' + esc(sg.key) : '') : 'no words yet'}</small></div>`).join('')}</div>`).join('')
+      : '<p class="hint">No song lists yet. The choir leader adds them in the leaders\' page → Choir &amp; worship.</p>';
+    const an = lib.announcements || [];
+    $('annList').innerHTML = an.length ? an.map((a, i) => `<div class="ann" data-a="${i}"><span style="${a.image ? `background-image:url('${pic(a.image, 200)}')` : ''}">${a.image ? '' : '📢'}</span><div>${esc(a.title)}${a.date ? `<div class="hint" style="margin:0">${esc(fmtDay(a.date))}</div>` : ''}</div></div>`).join('')
+      : '<p class="hint">No current announcements. Post them in the leaders\' page → Announcements.</p>';
+  }
+  function lyricSlides(title, lyrics) {
+    const stanzas = String(lyrics || '').replace(/\r/g, '').split(/\n\s*\n/).map(x => x.split('\n').map(l => l.trim()).filter(Boolean)).filter(x => x.length);
+    const isChorus = st => /^\[?(chorus|refrain)\]?:?$/i.test(st[0]);
+    const chorus = (stanzas.find(isChorus) || []).slice(1);
+    const verses = stanzas.filter(st => !isChorus(st));
+    const chunk = lines => { const out = [], step = lines.length > 6 ? 4 : 6; for (let i = 0; i < lines.length; i += step) out.push(lines.slice(i, i + step)); return out; };
+    const out = [];
+    verses.forEach((v, i) => { chunk(v).forEach(lines => out.push({ lines, label: verses.length > 1 ? 'Verse ' + (i + 1) : '' })); if (chorus.length) chunk(chorus).forEach(lines => out.push({ lines, label: 'Chorus' })); });
+    if (!verses.length && chorus.length) chunk(chorus).forEach(lines => out.push({ lines, label: 'Chorus' }));
+    return out.map(x => ({ kind: 'lyrics', title, lines: x.lines, part: x.label }));
+  }
+  function showSong(song, set, hkey) {
+    const slides = lyricSlides(song.title, song.lyrics);
+    if (!slides.length) { status('“' + song.title + '” has no words saved yet. Add them in Admin → Choir & worship, or paste them below.', true); return; }
+    loop.stop(); S.kind = 'lyrics'; S.passage = null; S.slides = slides; S.idx = 0; S.mode = 'text';
+    S.song = { set, key: hkey || (set != null ? set + '.' + (lib.setlists[set].songs.indexOf(song)) : 'custom'), song };
+    drawSlides(); broadcast();
+    if (!history.length || history[0].label !== '🎵 ' + song.title) { history.unshift({ label: '🎵 ' + song.title, song, set }); drawHistory(); }
+  }
+  function nextSongOf() {
+    if (S.kind !== 'lyrics' || !S.song || S.song.set == null) return null;
+    const st = lib.setlists[S.song.set]; if (!st) return null;
+    const i = st.songs.indexOf(S.song.song); for (let j = i + 1; j < st.songs.length; j++) if (st.songs[j].lyrics) return { song: st.songs[j], set: S.song.set };
+    return null;
+  }
+  function drawHymns() {
+    const q = ($('hymnQ').value || '').toLowerCase().trim();
+    const list = HYMNS.map((h, i) => ({ h, i })).filter(x => !q || x.h.t.toLowerCase().includes(q) || x.h.l.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').includes(q.replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ')));
+    $('hymnList').innerHTML = list.length ? list.map(x => `<div class="song" data-hy="${x.i}" data-k="h${x.i}"><i>♪</i>${esc(x.h.t)}<small>${esc(x.h.a)}</small></div>`).join('') : '<p class="hint">No hymn found.</p>';
+  }
+  $('hymnQ').addEventListener('input', drawHymns); drawHymns();
+  $('hymnList').onclick = e => { const d = e.target.closest('[data-hy]'); if (!d) return; showSong(hymnSong(+d.dataset.hy), null, 'h' + d.dataset.hy); };
+  $('songList').onclick = e => { const d = e.target.closest('.song'); if (!d) return; const st = lib.setlists[+d.dataset.s]; showSong(st.songs[+d.dataset.i], +d.dataset.s); };
+  $('lyShow').onclick = () => { const t = $('lyTitle').value.trim() || 'Worship'; showSong({ title: t, lyrics: $('lyricsBox').value }, null); };
+  function annSlides() {
+    const out = (lib.announcements || []).map(a => a.image ? { kind: 'img', title: a.title, img: pic(a.image, 1920) } : { kind: 'ann', title: a.title, text: [a.date ? '📅 ' + fmtDay(a.date) : '', a.details || ''].filter(Boolean).join('\n') });
+    if ($('loopLogo').checked) out.unshift({ kind: 'logo', title: 'Church logo' });
+    return out;
+  }
+  const loop = {
+    on: false, t: null,
+    start() {
+      const sl = annSlides(); if (!sl.length) { status('There are no announcements to play.', true); return; }
+      S.kind = 'ann'; S.passage = null; S.song = null; S.slides = sl; S.idx = 0; S.mode = 'text'; this.on = true; drawSlides(); broadcast(); this.tick();
+      $('loopBtn').textContent = '⏸ Stop announcements';
+    },
+    tick() { clearTimeout(this.t); if (!this.on) return; this.t = setTimeout(() => { if (!this.on) return; go((S.idx + 1) % S.slides.length, true); this.tick(); }, (+$('loopSec').value || 12) * 1000); },
+    pause() { if (this.on) this.tick(); }, // a manual click restarts the timer
+    stop() { this.on = false; clearTimeout(this.t); $('loopBtn').textContent = '▶ Play announcements'; }
+  };
+  $('loopBtn').onclick = () => { if (loop.on) { loop.stop(); broadcast(); } else loop.start(); };
+  $('annList').onclick = e => { const d = e.target.closest('.ann'); if (!d) return; loop.stop(); S.kind = 'ann'; S.passage = null; S.song = null; S.slides = annSlides(); S.idx = S.slides.findIndex(x => x.title === lib.announcements[+d.dataset.a].title && x.kind !== 'logo'); S.mode = 'text'; drawSlides(); broadcast(); };
+  drawLib(); loadLib();
+
+  /* ---------- search ---------- */
+  let sTimer;
+  $('search').addEventListener('keydown', async e => {
+    if (e.key !== 'Enter') return;
+    const q = $('search').value.trim(); if (!q) return;
+    const refs = parseRefs(q, false);
+    if (refs.length) { await showRef(refs[0]); $('search').select(); }
+    else { const first = $('results').querySelector('[data-ref]'); if (first) first.click(); }
+  });
+  $('search').addEventListener('input', () => { clearTimeout(sTimer); sTimer = setTimeout(doSearch, 250); });
+  async function doSearch() {
+    const q = $('search').value.trim(); const box = $('results');
+    if (!q) { box.innerHTML = ''; return; }
+    const refs = parseRefs(q, false);
+    if (refs.length) {
+      const r = refs[0];
+      try { const p = await getPassage(r); box.innerHTML = `<div class="r" data-ref='${esc(JSON.stringify({ b: r.book.i, c: r.ch, a: r.v1, z: r.v2 }))}'><b>${esc(refLabel(r))}</b><div class="t">${esc(p.verses.slice(0, 2).map(v => v.t).join(' ').slice(0, 160))}…</div></div><p class="hint">Press Enter to show it.</p>`; }
+      catch (e) { box.innerHTML = `<p class="hint">${esc(e.message)}</p>`; }
+      return;
+    }
+    if (q.length < 3) { box.innerHTML = ''; return; }
+    const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    const keys = await idb.keys(); const hits = [];
+    for (const b of BOOKS) {
+      if (!keys.includes(b.file) && !mem[b.i]) continue;
+      const data = await loadBook(b);
+      data.forEach((ch, ci) => ch.forEach((t, vi) => { const lt = t.toLowerCase(); if (words.every(w => lt.includes(w))) hits.push({ b, c: ci + 1, v: vi + 1, t }); }));
+      if (hits.length > 60) break;
+    }
+    const n = keys.length;
+    box.innerHTML = (hits.length ? hits.slice(0, 40).map(h => `<div class="r" data-ref='${esc(JSON.stringify({ b: h.b.i, c: h.c, a: h.v, z: 0 }))}'><b>${esc(h.b.name)} ${h.c}:${h.v}</b><div class="t">${esc(h.t.slice(0, 140))}</div></div>`).join('') : '<p class="hint">No verses found.</p>')
+      + (n < 66 ? `<p class="hint">Word search covers ${n} of 66 books on this computer. Save the whole Bible (bottom right) to search everything.</p>` : '');
+  }
+  $('results').onclick = e => { const d = e.target.closest('[data-ref]'); if (!d) return; const o = JSON.parse(d.dataset.ref); showRef({ book: BOOKS[o.b], ch: o.c, v1: o.a, v2: o.z }); };
+
+  /* ---------- offline download ---------- */
+  async function offState() { const k = await idb.keys(); const n = BOOKS.filter(b => k.includes(b.file)).length; $('offBar').style.width = (n / 66 * 100) + '%'; $('offTxt').textContent = n === 66 ? 'King James Version · the whole Bible is saved on this computer. Works without internet.' : `King James Version · ${n} of 66 books saved on this computer.`; if (n === 66) $('offBtn').hidden = true; return n; }
+  offState(); window.__offState = offState;
+  // keep the whole Bible on this computer so quoted verses can be recognised
+  (async () => {
+    const k = await idb.keys(); const missing = BOOKS.filter(b => !k.includes(b.file));
+    if (missing.length && navigator.onLine !== false) {
+      const q = missing.slice(); const w = async () => { while (q.length) { const b = q.shift(); try { await loadBook(b); } catch (e) { } } };
+      await Promise.all([w(), w(), w()]); offState();
+    }
+    const k2 = await idb.keys();
+    if (BOOKS.every(b => k2.includes(b.file))) { $('qTxt').textContent = 'Preparing quote recognition…'; await buildQuoteIndex(); $('qTxt').textContent = QI.ready ? '✅ Quoted verses are recognised, even without the reference.' : 'Quote recognition could not start.'; }
+    else $('qTxt').textContent = 'Save the whole Bible (button above) so quoted verses can be recognised.';
+  })();
+  $('offBtn').onclick = async () => {
+    $('offBtn').disabled = true; let done = 0;
+    const queue = BOOKS.slice();
+    const worker = async () => { while (queue.length) { const b = queue.shift(); try { await loadBook(b); } catch (e) { queue.push(b); await new Promise(r => setTimeout(r, 1500)); } done++; $('offBar').style.width = Math.min(100, done / 66 * 100) + '%'; $('offTxt').textContent = `Saving… ${Math.min(done, 66)} of 66 books`; } };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    $('offBtn').disabled = false; offState();
+  };
+
+  /* ---------- follow the reading ---------- */
+  const STOP = new Set('the and of to a in that he i it is for unto shall be his with not they him them was all but my you thou thee ye which have as are this by me so from were their on or at her an will hath when there then also no if our we us your what said one had who out upon even into let up do did been more than these those let'.split(' '));
+  const toks = s => s.toLowerCase().replace(/[^a-z\s']/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+  const follow = {
+    heard: [], lastMove: 0,
+    reset() { this.heard = []; },
+    feed(text) {
+      if (!$('follow').checked || S.kind !== 'verse' || !S.passage || S.slides.length < 2 || S.mode !== 'text') return;
+      this.heard = this.heard.concat(toks(text)).slice(-14);
+      if (Date.now() - this.lastMove < 2500) return;
+      const recent = new Set(this.heard.slice(-10));
+      // look at the first verse of the next two slides
+      for (let j = S.idx + 1; j <= Math.min(S.idx + 2, S.slides.length - 1); j++) {
+        const start = toks(S.slides[j][0].t).slice(0, 10);
+        const hit = start.filter(w => recent.has(w)).length;
+        const need = Math.min(3, Math.max(2, Math.ceil(start.length / 3)));
+        if (hit >= need) { this.lastMove = Date.now(); this.heard = []; go(j); flashStatus(`Moved to slide ${j + 1} — following the reading`); return; }
+      }
+    }
+  };
+  let fsT; function flashStatus(m) { status(m); clearTimeout(fsT); fsT = setTimeout(() => mic.on && status('Listening…'), 3000); }
+
+  /* ---------- microphone ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Offline listening: newer Chrome can download a speech model and listen on the computer itself
+  const ol = { ok: false };
+  const olLang = () => ($('lang').value === 'en-US' || $('lang').value === 'en-GB') ? $('lang').value : 'en-US';
+  async function olCheck() {
+    if (!SR || typeof SR.available !== 'function') { $('olTxt').textContent = navigator.onLine === false ? 'Listening needs internet on this browser. Typing references still works offline.' : 'Listening uses the internet on this browser. Typing references works offline.'; return; }
+    try {
+      const st = await SR.available({ langs: [olLang()], processLocally: true });
+      ol.ok = st === 'available';
+      if (ol.ok) { $('olTxt').textContent = '✅ Offline listening is ready. It is used only when there is no internet.'; $('olBtn').hidden = true; }
+      else if (st === 'downloadable' || st === 'downloading') { $('olTxt').textContent = st === 'downloading' ? 'Downloading the offline listening model…' : 'This computer can listen without internet after a one-time download.'; $('olBtn').hidden = st === 'downloading'; }
+      else { $('olTxt').textContent = 'Listening uses the internet on this computer. Typing references works offline.'; $('olBtn').hidden = true; }
+    } catch (e) { $('olTxt').textContent = 'Listening uses the internet on this computer. Typing references works offline.'; }
+  }
+  $('olBtn').onclick = async () => {
+    $('olBtn').disabled = true; $('olTxt').textContent = 'Downloading the offline listening model… keep this page open.';
+    try { const ok = await SR.install({ langs: [olLang()], processLocally: true }); if (!ok) $('olTxt').textContent = 'The download did not finish. Check the internet and try again.'; } catch (e) { $('olTxt').textContent = 'The download did not finish. Check the internet and try again.'; }
+    $('olBtn').disabled = false; olCheck();
+  };
+  olCheck(); $('lang').addEventListener('change', olCheck);
+  const lines = []; let interim = '';
+  const recent = new Map(); // refKey → time
+  function drawTranscript() {
+    const html = lines.slice(-8).map(l => l.html).join(' ') + (interim ? ` <span class="i">${esc(interim)}</span>` : '');
+    $('transcript').innerHTML = html || '<span class="i">Listening… speak normally.</span>';
+    $('transcript').scrollTop = 1e6;
+  }
+  function addDetected(r, src) {
+    const label = refLabel(r); const box = $('detected');
+    if (box.querySelector('.hint')) box.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'r new'; d.innerHTML = `<b>${esc(label)}</b> <span class="t" style="font-size:11px;color:#9c8a72">heard: “${esc(src)}”</span>`;
+    d.onclick = () => showRef(r); box.prepend(d);
+    while (box.children.length > 40) box.lastChild.remove();
+    getPassage(r).then(p => { d.insertAdjacentHTML('beforeend', `<div class="t">${esc(p.verses[0].t.slice(0, 120))}${p.verses[0].t.length > 120 ? '…' : ''}</div>`); }).catch(e => d.insertAdjacentHTML('beforeend', `<div class="t" style="color:#c0392b">${esc(e.message)}</div>`));
+  }
+  const qwin = { words: [], last: 0, lastRun: 0 };
+  function quoteCheck(text, isFinal) {
+    if (!$('quotes').checked || !QI.ready) return [];
+    const now = Date.now();
+    if (now - qwin.last > 8000) qwin.words = [];           // a pause starts a new sentence
+    qwin.last = now;
+    const all = qwin.words.concat(String(text).split(/\s+/)).slice(-40);
+    if (isFinal) qwin.words = all;
+    else if (now - qwin.lastRun < 900) return [];
+    qwin.lastRun = now;
+    const m = quoteMatch(all.join(' ')); if (!m) return [];
+    if (isFinal) qwin.words = [];
+    m.text = '“…' + all.slice(-8).join(' ') + '…”'; m.quote = true;
+    return [m];
+  }
+  // recognise a song from the church's song lists when the worship leader starts singing it
+  const sw = { words: [], last: 0, lastRun: 0, lastShown: 0 };
+  const hymnSongs = {}; const hymnSong = i => hymnSongs[i] || (hymnSongs[i] = { title: HYMNS[i].t, lyrics: HYMNS[i].l });
+  let songLinesCache = null, songLinesKey = '';
+  function songLines() {
+    const key = (lib.at || 0) + ':' + (lib.setlists || []).length; if (songLinesCache && songLinesKey === key) return songLinesCache; songLinesKey = key; return (songLinesCache = songLinesRaw());
+  }
+  function songLinesRaw() {
+    const out = [], seen = new Set();
+    (lib.setlists || []).forEach((st, si) => (st.songs || []).forEach(sg => { if (!sg.lyrics || seen.has(sg.title)) return; seen.add(sg.title);
+      lyricSlides(sg.title, sg.lyrics).forEach((sl, k) => sl.lines.forEach(line => { const t = qtoks(line); if (t.length >= 2) out.push({ sg, si, k, t }); })); }));
+    HYMNS.forEach((h, hi) => { if (seen.has(h.t)) return; const sg = hymnSong(hi); lyricSlides(h.t, h.l).forEach((sl, k) => sl.lines.forEach(line => { const t = qtoks(line); if (t.length >= 2) out.push({ sg, si: null, hk: 'h' + hi, k, t }); })); });
+    return out;
+  }
+  function songCheck(text, isFinal) {
+    if (!$('songsRec').checked) return false;
+    const now = Date.now(); if (now - sw.last > 8000) sw.words = []; sw.last = now;
+    const all = sw.words.concat(String(text).split(/\s+/)).slice(-24); if (isFinal) sw.words = all;
+    else if (now - sw.lastRun < 900) return false;
+    sw.lastRun = now;
+    const heard = qtoks(all.join(' ')); if (heard.length < 3) return false;
+    let best = null, ties = [];
+    for (const L of songLines()) {
+      const lcs = (() => { const a = heard, b = L.t, prev = new Array(b.length + 1).fill(0); for (let i = 1; i <= a.length; i++) { let dg = 0; for (let j = 1; j <= b.length; j++) { const tmp = prev[j]; prev[j] = a[i - 1] === b[j - 1] ? dg + 1 : Math.max(prev[j], prev[j - 1]); dg = tmp; } } return prev[b.length]; })();
+      const sc = lcs / L.t.length;
+      if (lcs >= 3 && sc >= 0.6) { const v = lcs + sc; if (!best || v > best.v + 1e-9) { best = { ...L, lcs, sc, v }; ties = [best]; } else if (Math.abs(v - best.v) < 1e-9) ties.push({ ...L, lcs, sc, v }); }
+    }
+    if (!best) return false;
+    // the song on screen has this line in several places (e.g. a chorus): move forward to the next one
+    const cur = S.kind === 'lyrics' && S.song ? ties.filter(x => x.sg === S.song.song) : [];
+    if (cur.length) best = cur.filter(x => x.k > S.idx).sort((x, y) => x.k - y.k)[0] || cur.find(x => x.k === S.idx) || cur[0];
+    const showing = S.kind === 'lyrics' && S.song && S.song.song === best.sg;
+    if (showing) { if (best.k !== S.idx) go(best.k); return true; }
+    if (now - sw.lastShown < 15000) return false;
+    sw.lastShown = now; sw.words = [];
+    showSong(best.sg, best.si, best.hk); if (best.k) go(best.k); flashStatus('Song recognised: ' + best.sg.title);
+    return true;
+  }
+  function handleSpeech(text, isFinal) {
+    let refs = parseRefs(text, true);
+    let html = esc(text);
+    if (!refs.length && S.passage && S.kind === 'verse') {
+      const vo = parseVerseOnly(text);
+      if (vo && vo.v1 >= 1 && vo.v1 <= S.passage.chapLen) refs = [{ book: S.passage.ref.book, ch: S.passage.ref.ch, v1: vo.v1, v2: vo.v2 && vo.v2 > vo.v1 ? Math.min(vo.v2, S.passage.chapLen) : 0, text: vo.text }];
+    }
+    if (!refs.length && songCheck(text, isFinal)) { if (isFinal) { lines.push({ html: esc(text) }); interim = ''; } else interim = text; drawTranscript(); return; }
+    if (!refs.length) {
+      const q = quoteCheck(text, isFinal);
+      if (q.length) {
+        const m = q[0];
+        // the verse is already on screen in the current passage: just move to its slide
+        if (S.kind === 'verse' && S.passage && S.passage.ref.book === m.book && S.passage.ref.ch === m.ch) {
+          const j = S.slides.findIndex(sl => sl.some(x => x.n === m.v1)); if (j >= 0) { if (j !== S.idx) go(j); q.length = 0; }
+        }
+        refs = q;
+      }
+    } else qwin.words = [];
+    refs.forEach(r => {
+      const key = refKey(r), now = Date.now();
+      // a later, more complete form of the same reference replaces the earlier one (e.g. "John 3" then "John 3:16")
+      const t = recent.get(key);
+      if (t && now - t < 25000) return;
+      recent.set(key, now);
+      if (!isFinal && !r.v1) return; // wait for the verse number before acting on interim speech
+      if (r.quote && t && now - t < 60000) return;
+      addDetected(r, r.text);
+      if ($('autoShow').checked) showRef(r).then(p => p && flashStatus('On screen: ' + refLabel(r)));
+    });
+    if (isFinal) {
+      refs.forEach(r => { html = html.replace(new RegExp(reEsc(esc(r.text.trim().split(/\s+/)[0])), 'i'), m => '<mark>' + m) ; });
+      html = html.replace(/<mark>([^<]*)/g, '<mark>$1</mark>');
+      lines.push({ html }); interim = '';
+    } else interim = text;
+    if (isFinal) sermon.feed(text, refs);
+    follow.feed(isFinal ? text : '');
+    drawTranscript();
+  }
+  // microphone level meter: shows whether the laptop is hearing any sound at all
+  const meter = { stream: null, ctx: null, raf: 0, level: 0,
+    async start() {
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = this.ctx.createAnalyser(); an.fftSize = 512;
+        this.ctx.createMediaStreamSource(this.stream).connect(an); const buf = new Uint8Array(an.fftSize);
+        const loop = () => { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); this.level = m / 128; $('lvl').style.width = Math.min(100, this.level * 250) + '%'; if (this.level > 0.06) mic.heardSound = Date.now(); this.raf = requestAnimationFrame(loop); };
+        loop(); return true;
+      } catch (e) {
+        if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) status('Microphone blocked. Click the 🔒 icon at the left of the address bar, set Microphone to Allow, then refresh the page.', true);
+        else if (e && e.name === 'NotFoundError') status('No microphone found. Plug one in, or choose it in Windows Sound settings → Input.', true);
+        else status('Could not open the microphone: ' + (e && e.message || e), true);
+        return false;
+      }
+    },
+    stop() { cancelAnimationFrame(this.raf); try { this.stream && this.stream.getTracks().forEach(t => t.stop()); } catch (e) { } try { this.ctx && this.ctx.state !== 'closed' && this.ctx.close().catch(() => {}); } catch (e) { } this.ctx = null; this.stream = null; $('lvl').style.width = '0%'; }
+  };
+  const mic = {
+    on: false, rec: null, local: false, heardSound: 0, gotWords: 0, dog: null,
+    async start() {
+      if (!SR) { status('This browser cannot listen. Please open this page in Google Chrome or Microsoft Edge.', true); return; }
+      this.on = true; $('micBtn').classList.add('on'); $('micTxt').textContent = 'Listening… tap to stop';
+      if (!(await meter.start())) { this.stop(true); return; }
+      // online listening when there is internet; the on-device model only when offline
+      this.local = navigator.onLine === false && ol.ok;
+      if (navigator.onLine === false && !ol.ok) { status('No internet: listening cannot work right now. Type the references instead (press /).', true); this.stop(true); return; }
+      this.gotWords = Date.now(); this.begin();
+      clearInterval(this.dog);
+      this.dog = setInterval(() => { // sound is coming in but no words for 12 s → try the other way of listening
+        if (!this.on) return;
+        const quiet = Date.now() - this.gotWords > 12000 && Date.now() - this.heardSound < 3000;
+        if (quiet && (ol.ok || this.local)) { this.local = !this.local; this.gotWords = Date.now(); status(this.local ? 'Trying offline listening…' : 'Trying online listening…'); try { this.rec.abort(); } catch (e) { } }
+        else if (quiet) { status('The microphone hears sound but no words are coming back. Check the internet, or speak closer to the microphone.', true); this.gotWords = Date.now(); }
+      }, 3000);
+      status(this.local ? 'Listening (offline)…' : 'Listening…'); drawTranscript();
+    },
+    begin() {
+      const rec = new SR(); this.rec = rec;
+      rec.lang = this.local ? olLang() : $('lang').value; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+      if ('processLocally' in rec) rec.processLocally = this.local;
+      let lastInterimParse = '';
+      rec.onresult = e => {
+        this.gotWords = Date.now();
+        if ($('micStatus').classList.contains('err')) status(this.local ? 'Listening (offline)…' : 'Listening…');
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) handleSpeech(t.trim(), true);
+          else if (t !== lastInterimParse) { lastInterimParse = t; handleSpeech(t.trim(), false); follow.feed(t.split(/\s+/).slice(-6).join(' ')); }
+        }
+      };
+      rec.onerror = e => {
+        if (e.error === 'no-speech' || e.error === 'aborted') return;
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Microphone blocked. Click the 🔒 icon at the left of the address bar, set Microphone to Allow, then refresh the page.', true); this.stop(true); }
+        else if (e.error === 'audio-capture') { status('No microphone found. Plug one in, or choose it in Windows Sound settings → Input.', true); this.stop(true); }
+        else if (this.local) { this.local = false; status('Offline listening failed here; using online listening.'); }
+        else if (e.error === 'network') status('Listening needs internet. Check the connection — typing references still works.', true);
+        else if (e.error === 'language-not-supported') { $('lang').value = 'en-US'; status('That accent is not supported here; switched to English (US).'); }
+        else status('Listening problem: ' + e.error, true);
+      };
+      rec.onend = () => { if (this.on) setTimeout(() => { if (this.on) { try { this.begin(); } catch (e) { } } }, 300); };
+      try { rec.start(); } catch (e) { }
+    },
+    stop(keepMsg) { this.on = false; clearInterval(this.dog); try { this.rec && this.rec.abort(); } catch (e) { } meter.stop(); $('micBtn').classList.remove('on'); $('micTxt').textContent = 'Start listening'; if (!keepMsg && !$('micStatus').classList.contains('err')) status('Stopped listening.'); }
+  };
+  /* ================= SERMON RECORDER + KEY POINTS ================= */
+  const sermon = (() => {
+    const CUE = /\b(?:number (?:one|two|three|four|five|six|seven|1|2|3|4|5|6|7)|first(?:ly)?|second(?:ly)?|third(?:ly)?|fourth(?:ly)?|(?:my|the) (?:first|second|third|next|last|final|main|key) point|point (?:number )?(?:one|two|three|four|five|\d)|the (?:key|main) (?:point|thing|lesson|truth)|write (?:this|it|that) down|take note|note this|remember (?:this|that)|the lesson (?:here )?is|i want you to (?:know|understand|remember)|(?:today'?s?|tonight'?s?|this morning'?s?|our) (?:topic|message|theme|title)|in conclusion|finally)\b/i;
+    const STOP = new Set('the a an and or but of to in on at for with is are was were be been it this that these those i you he she we they him her them my your our his their me us so if as by from not do does did have has had will shall would should can could may might must just also very then there here what which who whom when where why how all any some no yes oh amen okay ok say said says let lets go going come god lord jesus'.split(' '));
+    const DB = 'ekd-sermon';
+    let db = null, st = null, recorder = null, stream = null, timer = 0, autoTimer = 0, lastScriptureShown = 0, seq = 0, grams = new Map(), pending = null;
+    const el = id => document.getElementById(id);
+    const norm = t => t.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = t => norm(t).split(' ').filter(Boolean);
+    const cap = (t, n) => { const w = t.trim().split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + '…' : t.trim(); };
+    const nice = t => { t = t.trim().replace(/\s+/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : t; };
+    const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+    const jac = (a, b) => { const A = new Set(words(a)), B = new Set(words(b)); let i = 0; A.forEach(x => B.has(x) && i++); return i / Math.max(1, A.size + B.size - i); };
+    function idb() { return db ? Promise.resolve(db) : new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('chunks', { keyPath: 'i' }); r.onsuccess = () => ok(db = r.result); r.onerror = () => no(r.error); }); }
+    async function tx(mode, fn) { const d = await idb(); return new Promise((ok, no) => { const t = d.transaction('chunks', mode); const res = fn(t.objectStore('chunks')); t.oncomplete = () => ok(res && res.result); t.onerror = () => no(t.error); }); }
+    const saveMeta = () => { try { st && localStorage.setItem('ekd-sermon-meta', JSON.stringify(Object.assign({}, st, { segs: st.segs.slice(-400) }))); } catch (e) { } };
+    const now = () => st ? (st.elapsed + (st.runningSince ? (Date.now() - st.runningSince) / 1000 : 0)) : 0;
+    function msg(t, err) { const m = el('rsMsg'); m.textContent = t || ''; m.className = 'status' + (err ? ' err' : ''); }
+
+    function draw() {
+      const on = !!(recorder && recorder.state === 'recording');
+      el('recBtn').classList.toggle('on', on);
+      el('recTxt').textContent = on ? 'Recording… tap to stop' : st && !st.done ? 'Record sermon' : 'Record sermon';
+      el('kpMark').disabled = !on; el('kpShow').disabled = !(st && st.points.length);
+      el('recTime').textContent = st ? fmtT(now()) + (st.bytes ? ' · ' + (st.bytes / 1048576).toFixed(1) + ' MB' : '') : '';
+      el('recSave').hidden = !(st && st.done && !on);
+      if (!st) { el('kpList').innerHTML = ''; return; }
+      const sc = st.scriptures.length ? `<div class="kp sc"><b>📖</b><span class="t">${esc(st.scriptures.join(' · '))}</span></div>` : '';
+      el('kpList').innerHTML = st.points.map((p, i) => `<div class="kp" data-i="${i}"><b>${i + 1}.</b><span class="t" contenteditable="true" spellcheck="true">${esc(p.text)}</span><button data-a="show" title="Show on screen">📺</button><button data-a="del" title="Remove">✕</button></div>`).join('') + sc || '<p class="hint">Key points will appear here while the pastor preaches.</p>';
+    }
+    function pointSlides() {
+      const pts = st.points.map(p => p.text), out = [];
+      for (let i = 0; i < pts.length; i += 3) out.push({ kind: 'points', title: st.title || 'Key points', part: pts.length > 3 ? (i / 3 + 1) + ' of ' + Math.ceil(pts.length / 3) : '', lines: pts.slice(i, i + 3).map((t, j) => (i + j + 1) + '. ' + t), text: pts.slice(i, i + 3).join(' / ') });
+      return out;
+    }
+    function project(slides, idx) { loop.stop(); S.kind = 'points'; S.passage = null; S.song = null; S.slides = slides; S.idx = idx || 0; S.mode = 'text'; drawSlides(); broadcast(); }
+    function showOne(i) { const p = st.points[i]; if (p) project([{ kind: 'points', title: 'Key point ' + (i + 1), lines: [p.text], text: p.text }]); }
+    const FILLER = /^(?:(?:and|so|now|but|well|okay|ok|you know|hallelujah|amen|praise the lord|church|i said|i say|listen|brethren|my people|look)[ ,.!]+)+/i;
+    const CUEHEAD = /^(?:(?:number (?:one|two|three|four|five|six|seven|\d)|first(?:ly)?|second(?:ly)?|third(?:ly)?|fourth(?:ly)?|finally|in conclusion|(?:my|the) (?:first|second|third|next|last|final|main|key) point(?: is)?|point (?:number )?(?:one|two|three|four|five|\d)|write (?:this|it|that) down|take note|note this|remember (?:this|that))[ ,.:!-]*)+/i;
+    const clean = t => { let o; do { o = t; t = t.replace(FILLER, '').replace(CUEHEAD, '').trim(); } while (t !== o); return t.replace(/^(?:is|that|is that)\s+/i, ''); };
+    const TOPIC = /\b(?:today'?s?|tonight'?s?|this morning'?s?|our) (?:topic|message|theme|title)(?: (?:is|for today is|this morning is|today is))?[ :,]+(.+)/i;
+    function addPoint(text, src) {
+      const tm = text.match(TOPIC);
+      if (tm && words(tm[1]).length >= 2) { const t = nice(cap(tm[1].replace(/[.!?].*$/, ''), 12)); if (!st.title) { st.title = t; if (!el('rsTitle').value) el('rsTitle').value = t; saveMeta(); draw(); } return; }
+      text = nice(cap(clean(text), 24)); if (words(text).length < 3) return;
+      if (st.points.some(p => jac(p.text, text) > 0.55)) return;
+      st.points.push({ text, src, t: Math.round(now()) }); saveMeta(); draw();
+      if (src !== 'repeat' && el('kpAuto').checked) {
+        const i = st.points.length - 1, wait = Math.max(0, 15000 - (Date.now() - lastScriptureShown));
+        clearTimeout(autoTimer); autoTimer = setTimeout(() => showOne(i), wait);
+      }
+    }
+    function feed(text, refs) {
+      if (!st || !recorder || recorder.state !== 'recording' || !text) return;
+      st.segs.push({ t: Math.round(now()), text });
+      if (pending) { const tt = pending + ' ' + text; pending = null; addPoint(tt, 'cue'); }
+      else {
+        const m = text.match(CUE);
+        if (m) { const rest = text.slice(m.index); if (words(rest).length >= 6) addPoint(rest, 'cue'); else pending = rest; }
+      }
+      // lines the pastor keeps repeating
+      const w = words(text);
+      for (let i = 0; i + 4 <= w.length; i++) {
+        const g = w.slice(i, i + 4); if (g.filter(x => !STOP.has(x)).length < 2) continue;
+        const k = g.join(' '), n = (grams.get(k) || 0) + 1; grams.set(k, n);
+        if (n === 3) { const s = Math.max(0, i - 6); addPoint(w.slice(s, s + 18).join(' '), 'repeat'); break; }
+      }
+      saveMeta();
+    }
+    function scripture(label) {
+      lastScriptureShown = Date.now();
+      if (!st || !recorder || recorder.state !== 'recording') return;
+      if (!st.scriptures.includes(label)) { st.scriptures.push(label); saveMeta(); draw(); }
+    }
+    function mark() {
+      if (!st) return;
+      const segs = st.segs.slice(-2).map(x => x.text); let t = segs.pop() || '';
+      if (words(t).length < 6 && segs.length) t = segs.pop() + ' ' + t;
+      if (!t) { flashStatus('Nothing heard yet to mark.'); return; }
+      const before = st.points.length; addPoint(t, 'manual');
+      if (st.points.length === before) flashStatus('That point is already in the list.');
+    }
+    async function start() {
+      if (!window.MediaRecorder) { status('This browser cannot record. Please use Microsoft Edge or Google Chrome.', true); return; }
+      if (st && st.done && !st.uploaded) { msg('Save or discard the last recording first.', true); el('recSave').scrollIntoView({ block: 'nearest' }); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+      catch (e) { status('Microphone blocked for recording. Click the 🔒 icon in the address bar and allow the microphone.', true); return; }
+      const mime = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+      recorder = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: 48000 }, mime ? { mimeType: mime } : {}));
+      await tx('readwrite', s => s.clear());
+      seq = 0; grams = new Map(); pending = null;
+      const d = new Date();
+      st = { started: d.toISOString(), date: d.toISOString().slice(0, 10), mime: (recorder.mimeType || mime || 'audio/webm').split(';')[0], elapsed: 0, runningSince: Date.now(), bytes: 0, chunks: 0, points: [], scriptures: [], segs: [], title: '', done: false, uploaded: false };
+      recorder.ondataavailable = async e => { if (!e.data || !e.data.size) return; const i = seq++; st.bytes += e.data.size; st.chunks = seq; st.lastT = Math.round(now()); try { await tx('readwrite', s => s.put({ i, b: e.data })); } catch (er) { status('Could not keep the recording safely on this computer: ' + er.message, true); } saveMeta(); };
+      recorder.onstop = () => { stream && stream.getTracks().forEach(t => t.stop()); stream = null; };
+      recorder.start(10000); saveMeta();
+      if (!mic.on) mic.start();
+      clearInterval(timer); timer = setInterval(draw, 1000); draw();
+      flashStatus('Recording the sermon. Key points will be picked up as the pastor preaches.');
+    }
+    function stop() {
+      if (!recorder || recorder.state === 'inactive') return;
+      if (pending) { addPoint(pending, 'cue'); pending = null; }
+      recorder.onstop = () => { stream && stream.getTracks().forEach(t => t.stop()); stream = null; setTimeout(() => { st.elapsed = now(); st.runningSince = 0; st.done = true; saveMeta(); clearInterval(timer); draw(); }, 400); };
+      recorder.stop();
+      el('rsTitle').value = el('rsTitle').value || st.title || '';
+      setTimeout(() => el('rsTitle').focus(), 600);
+    }
+    async function blob() { const rows = await tx('readonly', s => s.getAll()); return new Blob((rows || []).sort((a, b) => a.i - b.i).map(r => r.b), { type: st.mime }); }
+    function notesText() {
+      const out = [];
+      if (st.points.length) out.push('KEY POINTS', ...st.points.map((p, i) => (i + 1) + '. ' + p.text));
+      if (st.scriptures.length) out.push('', 'SCRIPTURES', ...st.scriptures.map(x => '• ' + x));
+      return out.join('\n');
+    }
+    const ext = () => /mp4/.test(st.mime) ? 'm4a' : /ogg/.test(st.mime) ? 'ogg' : 'webm';
+    async function call(action, body) {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, body)) });
+      const j = await r.json(); if (!j.ok) { const e = new Error(j.error || 'Something went wrong.'); e.server = true; throw e; } return j.data;
+    }
+    async function upload() {
+      const title = el('rsTitle').value.trim(), pin = el('rsPin').value.trim();
+      if (!title) { msg('Type the sermon title first.', true); return el('rsTitle').focus(); }
+      if (!pin) { msg('Type your leader PIN (the one you use on the leaders’ page).', true); return el('rsPin').focus(); }
+      st.title = title; saveMeta();
+      el('rsUp').disabled = true; msg('Getting the recording ready…');
+      try {
+        const f = await blob(); if (!f.size) throw new Error('The recording is empty.');
+        const meta = { title, speaker: el('rsSpeaker').value.trim(), category: el('rsCat').value, date: st.date };
+        const { session } = await call('audioStart', { pin, a: Object.assign({ name: 'sermon.' + ext(), mime: st.mime, size: f.size, kind: 'audio' }, meta) });
+        const CH = 8 * 1048576; let off = 0, file = '';
+        while (!file) {
+          el('rsBar').style.width = Math.round(off / f.size * 92) + '%'; msg('Uploading… ' + Math.round(off / f.size * 100) + '%');
+          const buf = new Uint8Array(await f.slice(off, Math.min(f.size, off + CH)).arrayBuffer());
+          let bin = ''; for (let j = 0; j < buf.length; j += 32768) bin += String.fromCharCode.apply(null, buf.subarray(j, j + 32768));
+          const data = btoa(bin); bin = '';
+          let r, tries = 0;
+          while (true) { try { r = await call('audioChunk', { pin, c: { session, start: off, total: f.size, data } }); break; } catch (e) { if (e.server || ++tries > 4) throw e; await new Promise(z => setTimeout(z, 3000 * tries)); } }
+          if (r.done) file = r.file; else off = r.next;
+        }
+        await call('audioFinish', { pin, a: Object.assign({ file, kind: 'audio' }, meta) });
+        el('rsBar').style.width = '96%'; msg('Recording saved. Adding the key points…');
+        const notes = notesText();
+        if (notes) {
+          const list = await call('recordings', {}); const rec = (list || []).find(x => x.file === file);
+          if (rec) await call('notesSave', { pin, n: { id: rec.id, title, notes } });
+        }
+        el('rsBar').style.width = '100%';
+        st.uploaded = true; saveMeta(); await tx('readwrite', s => s.clear());
+        msg('✅ Saved to the church app: “' + title + '” is now under Sermons with its key points. Members can listen and read the notes.');
+        el('rsPin').value = '';
+        setTimeout(() => { try { localStorage.removeItem('ekd-sermon-meta'); } catch (e) { } st = null; el('rsTitle').value = ''; draw(); }, 12000);
+      } catch (e) {
+        msg(e.server ? e.message : 'Upload stopped (internet?). The recording is still safe on this computer — tap Save again.', true);
+      } finally { el('rsUp').disabled = false; }
+    }
+    async function download() {
+      const f = await blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(f);
+      a.download = (st.date + ' ' + (el('rsTitle').value.trim() || 'Sermon')).replace(/[\\/:*?"<>|]/g, '') + '.' + ext(); document.body.appendChild(a); a.click(); a.remove();
+      const n = notesText(); if (n) { const b = document.createElement('a'); b.href = URL.createObjectURL(new Blob([n], { type: 'text/plain' })); b.download = a.download.replace(/\.\w+$/, '') + ' - key points.txt'; document.body.appendChild(b); b.click(); b.remove(); }
+    }
+    let discardArm = 0;
+    async function discard() {
+      if (Date.now() - discardArm > 4000) { discardArm = Date.now(); el('rsDiscard').textContent = 'Tap again to delete'; setTimeout(() => el('rsDiscard').textContent = '🗑 Discard', 4000); return; }
+      await tx('readwrite', s => s.clear()); try { localStorage.removeItem('ekd-sermon-meta'); } catch (e) { } st = null; msg(''); draw();
+    }
+    // wire up
+    el('recBtn').onclick = () => recorder && recorder.state === 'recording' ? stop() : start();
+    el('kpMark').onclick = mark;
+    el('kpShow').onclick = () => st && st.points.length && project(pointSlides());
+    el('rsUp').onclick = upload; el('rsDl').onclick = download; el('rsDiscard').onclick = discard;
+    el('rsTitle').oninput = () => { if (st) { st.title = el('rsTitle').value.trim(); saveMeta(); } };
+    el('kpList').onclick = e => { const b = e.target.closest('button'), d = e.target.closest('.kp'); if (!b || !d || !st) return; const i = +d.dataset.i; if (b.dataset.a === 'del') { st.points.splice(i, 1); saveMeta(); draw(); } else showOne(i); };
+    el('kpList').addEventListener('focusout', e => { const d = e.target.closest('.kp'); if (!d || !st || d.dataset.i == null) return; const i = +d.dataset.i, t = e.target.textContent.trim(); if (!t) st.points.splice(i, 1); else st.points[i].text = t; saveMeta(); draw(); });
+    addEventListener('beforeunload', e => { if (recorder && recorder.state === 'recording') { e.preventDefault(); e.returnValue = ''; } });
+    // a recording left from before (page closed or computer restarted): keep it so it can still be saved
+    try {
+      const m = JSON.parse(localStorage.getItem('ekd-sermon-meta') || 'null');
+      if (m && !m.uploaded && m.chunks) {
+        st = m; st.done = true; if (st.runningSince) { st.elapsed = st.lastT || st.elapsed; st.runningSince = 0; }
+        el('rsTitle').value = st.title || ''; draw();
+        msg('A sermon recording from ' + fmtDay(st.date) + ' (' + fmtT(st.elapsed || 0) + ') has not been saved yet. Save it to the app, copy it, or discard it.');
+      } else draw();
+    } catch (e) { draw(); }
+    return { feed, scripture, mark, get rec() { return !!(recorder && recorder.state === 'recording'); }, _st: () => st, _pointSlides: () => pointSlides(), _addPoint: addPoint };
+  })();
+  $('micBtn').onclick = () => mic.on ? mic.stop() : mic.start();
+  if (!SR) status('Tip: to listen to the pastor, open this page in Google Chrome or Microsoft Edge.', true);
+  addEventListener('beforeunload', () => mic.stop());
+  S.mode = 'logo'; broadcast();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => { fetch('bible.html', { cache: 'no-cache' }).catch(() => {}); fetch('icon-512.png').catch(() => {}); }, 1500)).catch(() => {});
+  window.__quote = { quoteMatch, buildQuoteIndex, QI, qtoks };
+  window.__test = { sermon, parseRefs, parseVerseOnly, wordsToDigits, refLabel, handleSpeech, S, go, showRef };
+}
+</script>
+</body>
+</html>
