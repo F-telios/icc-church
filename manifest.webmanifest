@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "International Charismatic Church",
+  "name": "International Charismatic Church - Elmina",
   "short_name": "ICC",
-  "description": "Attendance, sermons, voice recordings and church life at International Charismatic Church, Bronyibima, Elmina.",
+  "description": "Attendance, sermons, voice recordings and church life at International Charismatic Church - Elmina, Bronyibima.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

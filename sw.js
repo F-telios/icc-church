@@ -1,4 +1,4 @@
-// International Charismatic Church — offline support
+// International Charismatic Church - Elmina — offline support
 const C = 'icc-v2', IMG = 'icc-img-v1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).catch(() => {})); });
